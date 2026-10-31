@@ -18,6 +18,7 @@
 <style>
   :root {
     --fondo: #FBF1DA;
+    --fondo-fresco: #EDF4E7;
     --superficie: #FFFFFF;
     --testo: #222B1E;
     --testo-corrente: #4A5545;
@@ -28,6 +29,7 @@
     --accento-scritto: #C8891C;
     --bordo-campo: #D8E2D0;
     --salvia: #D8E2D0;
+    --salvia-grigia: #9DB090;
     --serif: "Instrument Serif", Georgia, serif;
     --sans: "Archivo", Arial, sans-serif;
   }
@@ -53,7 +55,7 @@
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    padding: 36px 0 32px;
+    padding: 32px 0 32px;
   }
 
   .contenuto {
@@ -76,28 +78,108 @@
     background-clip: text;
     color: transparent;
   }
-  .tagline { margin: 14px 0 0; font-size: 18px; line-height: 27px; color: var(--testo-corrente); }
+  .tagline { margin: 12px 0 0; font-size: 18px; line-height: 26px; color: var(--testo-corrente); }
 
-  /* Il titolo */
+  /* Il titolo. Sul telefono sta piu stretto, per lasciare salire la prima domanda */
   h1 {
-    margin: 30px 0 0;
+    margin: 24px 0 0;
     font-family: var(--serif);
     font-weight: 400;
-    font-size: 40px;
-    line-height: 40px;
+    font-size: 34px;
+    line-height: 35px;
     letter-spacing: -0.01em;
     color: var(--testo);
   }
 
-  .paragrafo { margin: 26px 0 0; max-width: 30em; }
-  .paragrafo + .paragrafo { margin-top: 16px; }
-
+  .paragrafo { margin: 24px 0 0; max-width: 30em; }
   .paragrafo strong { font-weight: 700; color: var(--testo); }
 
-  /* Il modulo */
-  form { margin-top: 28px; display: flex; flex-direction: column; gap: 18px; }
+  /* La riga dei posti, subito sopra il modulo */
+  .posti { margin: 18px 0 0; font-size: 16px; line-height: 25px; }
+  .posti strong { font-weight: 700; color: var(--testo); }
+  .posti[hidden] { display: none; }
+
+  /* La spiegazione: sul telefono scende sotto il modulo, su schermo largo
+     torna nella colonna del testo */
+  .spiegazione { margin: 40px 0 0; }
+  .spiegazione .paragrafo { margin-top: 0; }
+
+  /* Il modulo, dentro un riquadro: si stacca dal fondo per tono, senza righe
+     né ombre, cosi si capisce a colpo d'occhio che è una cosa da compilare */
+  form {
+    margin-top: 24px;
+    padding: 20px 20px 24px;
+    background: var(--fondo-fresco);
+    border-radius: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
   /* Senza questa, display: flex batte l'attributo hidden e dopo l'invio il modulo resta sopra la conferma */
   form[hidden] { display: none; }
+
+  .intestazione-modulo {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0 0 -4px;
+  }
+  .etichetta-modulo {
+    margin: 0;
+    font-size: 13px;
+    line-height: 16px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--testo);
+  }
+
+  /* La barra di avanzamento, solo dentro il modulo */
+  .avanzamento { margin: 0 0 4px; }
+  .avanzamento[hidden] { display: none; }
+  .conteggio {
+    font-size: 13px;
+    line-height: 16px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--testo-corrente);
+    white-space: nowrap;
+  }
+  .conteggio[hidden] { display: none; }
+  /* Il binario in Salvia grigia e non in Salvia: sul riquadro Salvia chiaro
+     la barra vuota sparirebbe, e a zero risposte non si capirebbe che si riempie */
+  .binario {
+    height: 3px;
+    border-radius: 999px;
+    background: var(--salvia-grigia);
+    overflow: hidden;
+  }
+  .pieno {
+    height: 100%;
+    width: 0;
+    border-radius: 999px;
+    background: var(--testo);
+    transition: width 200ms ease-out;
+  }
+
+  /* I passi: uno per volta quando il JavaScript è acceso, tutti insieme se è spento */
+  .passi { display: flex; flex-direction: column; gap: 18px; }
+  .a-passi .passi { min-height: 240px; }
+  .a-passi .passo[hidden] { display: none; }
+  .passo { outline: none; }
+  .a-passi .passo { animation: entra-passo 200ms ease-out both; }
+  @keyframes entra-passo { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  .domanda {
+    display: block;
+    padding: 0;
+    margin: 0 0 14px;
+    font-family: var(--serif);
+    font-size: 27px;
+    line-height: 31px;
+    color: var(--testo);
+  }
 
   .etichetta {
     display: block;
@@ -133,13 +215,13 @@
     align-items: center;
     justify-content: center;
     flex: 1 1 140px;
-    min-height: 48px;
+    min-height: 52px;
     padding: 0 14px;
     border: 1px solid var(--bordo-campo);
     border-radius: 999px;
     background: var(--superficie);
     color: var(--testo-corrente);
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 600;
     text-align: center;
     cursor: pointer;
@@ -183,10 +265,29 @@
   .invia:focus-visible { outline: 2px solid var(--testo); outline-offset: 3px; }
   .invia:disabled { background: var(--salvia); color: var(--testo-corrente); cursor: not-allowed; }
   .invia:disabled:active { transform: none; }
+  .invia[hidden] { display: none; }
+
+  .indietro {
+    display: block;
+    margin: 0 auto;
+    padding: 10px 12px;
+    min-height: 44px;
+    border: none;
+    background: none;
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--azione);
+    cursor: pointer;
+  }
+  .indietro:hover { color: var(--testo); }
+  .indietro[hidden] { display: none; }
+
+  .azioni { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
 
   /* La nota sotto il pulsante: il form ha gap 18, qui la avviciniamo */
   .nota-invio {
-    margin: -8px 0 0;
+    margin: -2px 0 0;
     font-size: 14px;
     line-height: 20px;
     text-align: center;
@@ -197,7 +298,7 @@
     display: flex;
     gap: 6px;
     align-items: flex-start;
-    margin: 8px 0 0;
+    margin: 10px 0 0;
     font-size: 14px;
     font-weight: 700;
     line-height: 20px;
@@ -244,39 +345,44 @@
   @keyframes dissolve { from { opacity: 0; } to { opacity: 1; } }
 
   @media (prefers-reduced-motion: reduce) {
-    .entra, .entra-dopo, .dissolve { animation: none; }
-    .opzione, .invia { transition: none; }
+    .entra, .entra-dopo, .dissolve, .a-passi .passo { animation: none; }
+    .opzione, .invia, .pieno { transition: none; }
   }
 
-  /* Due colonne da 1040 in su */
+  /* Due colonne da 1040 in su: il modulo a sinistra, il testo a destra */
   @media (min-width: 1040px) {
     .pagina { padding: 56px 0 48px; }
     .contenuto {
       padding: 0 40px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 80px;
-      align-items: flex-start;
+      display: grid;
+      grid-template-columns: 460px minmax(0, 1fr);
+      column-gap: 80px;
+      align-items: start;
     }
-    .testa { flex: 1 1 500px; min-width: 0; }
-    .colonna-modulo { flex: 1 1 420px; min-width: 0; max-width: 480px; }
+    /* Il modulo scende all'altezza del titolo, invece di partire in cima
+       insieme al marchio */
+    .colonna-modulo { grid-column: 1; grid-row: 1 / span 2; margin-top: 104px; }
+    .testa { grid-column: 2; grid-row: 1; }
+    .spiegazione { grid-column: 2; grid-row: 2; margin-top: 28px; }
 
     .marchio svg { width: 72px; height: 72px; }
     .logotipo { font-size: 56px; }
     .tagline { margin-top: 16px; font-size: 19px; line-height: 28px; }
 
-    h1 { margin-top: 44px; font-size: 60px; line-height: 58px; }
-    .paragrafo { margin-top: 32px; }
-    .paragrafo + .paragrafo { margin-top: 18px; }
+    h1 { margin-top: 40px; font-size: 56px; line-height: 55px; }
+    .posti { margin-top: 28px; font-size: 17px; }
 
-    form { margin-top: 0; }
-    .campo { height: 48px; }
-    .opzione { min-height: 44px; flex: 1 1 auto; }
+    form { margin-top: 0; padding: 30px 32px 34px; }
+    .campo { height: 52px; }
+    /* Dentro il riquadro c'è meno larghezza: due per riga, a griglia */
+    .opzione { min-height: 48px; flex: 1 1 140px; }
     .consenso input { width: 20px; height: 20px; }
+    .domanda { font-size: 30px; line-height: 34px; }
+    .a-passi .passi { min-height: 260px; }
 
     .conferma {
       margin-top: 0;
-      min-height: 620px;
+      min-height: 560px;
       justify-content: center;
       gap: 24px;
     }
@@ -312,111 +418,149 @@
 
       <h1>Cerchiamo 5 agenzie di marketing che vogliono lavorare in modo diverso con l'AI.</h1>
 
-      <div id="testa-modulo">
-        <p class="paragrafo">Luce vive dentro <strong>Slack</strong>, si collega agli strumenti del tuo team e ti aiuta a creare documenti, generare report e individuare opportunità e problemi nel business.</p>
-
-        <p class="paragrafo">Stiamo selezionando <strong>5 agenzie di marketing</strong> per il nostro programma pilota.</p>
-      </div>
+      <p class="posti" id="testa-modulo">Stiamo selezionando <strong>5 agenzie di marketing</strong> per il nostro programma pilota.</p>
     </div>
 
     <div class="colonna-modulo">
 
       <form id="candidatura" class="entra-dopo" novalidate>
 
-        <div>
-          <label class="etichetta" for="nome">Nome e cognome</label>
-          <input class="campo" id="nome" name="nome" type="text" autocomplete="name" aria-describedby="avviso-nome">
-          <p class="avviso" id="avviso-nome" hidden>
-            <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.7 15.2 14.3H0.8L8 1.7Z" fill="none" stroke="#C8891C" stroke-width="1.6" stroke-linejoin="round"></path><path d="M8 6.2v3.6" stroke="#C8891C" stroke-width="1.6" stroke-linecap="round"></path><circle cx="8" cy="12.1" r="0.95" fill="#C8891C"></circle></svg>
-            <span>Serve il tuo nome per poterti ricontattare.</span>
-          </p>
+        <div class="intestazione-modulo">
+          <p class="etichetta-modulo">Richiesta demo</p>
+          <span class="conteggio" id="conteggio" hidden>0 di 6</span>
         </div>
 
-        <div>
-          <label class="etichetta" for="email">Email</label>
-          <input class="campo" id="email" name="email" type="email" autocomplete="email" aria-describedby="avviso-email">
-          <p class="avviso" id="avviso-email" hidden>
-            <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.7 15.2 14.3H0.8L8 1.7Z" fill="none" stroke="#C8891C" stroke-width="1.6" stroke-linejoin="round"></path><path d="M8 6.2v3.6" stroke="#C8891C" stroke-width="1.6" stroke-linecap="round"></path><circle cx="8" cy="12.1" r="0.95" fill="#C8891C"></circle></svg>
-            <span>Serve un indirizzo email valido, per esempio nome@agenzia.it</span>
-          </p>
-        </div>
-
-        <div>
-          <label class="etichetta" for="sito">Sito dell'agenzia</label>
-          <input class="campo" id="sito" name="sito" type="text" inputmode="url" autocomplete="url" aria-describedby="avviso-sito">
-          <p class="avviso" id="avviso-sito" hidden>
-            <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.7 15.2 14.3H0.8L8 1.7Z" fill="none" stroke="#C8891C" stroke-width="1.6" stroke-linejoin="round"></path><path d="M8 6.2v3.6" stroke="#C8891C" stroke-width="1.6" stroke-linecap="round"></path><circle cx="8" cy="12.1" r="0.95" fill="#C8891C"></circle></svg>
-            <span>Serve il sito dell'agenzia.</span>
-          </p>
-        </div>
-
-        <fieldset class="gruppo" aria-describedby="avviso-persone">
-          <legend class="etichetta">Quante persone siete?</legend>
-          <div class="opzioni">
-            <input class="radio" type="radio" id="persone-a" name="persone" value="Da 1 a 3">
-            <label class="opzione" for="persone-a">Da 1 a 3</label>
-            <input class="radio" type="radio" id="persone-b" name="persone" value="Da 4 a 10">
-            <label class="opzione" for="persone-b">Da 4 a 10</label>
-            <input class="radio" type="radio" id="persone-c" name="persone" value="Da 11 a 30">
-            <label class="opzione" for="persone-c">Da 11 a 30</label>
-            <input class="radio" type="radio" id="persone-d" name="persone" value="Più di 30">
-            <label class="opzione" for="persone-d">Più di 30</label>
+        <div class="avanzamento" id="avanzamento" hidden>
+          <div class="binario" role="progressbar" aria-label="Risposte date" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0">
+            <div class="pieno" id="pieno"></div>
           </div>
-          <p class="avviso" id="avviso-persone" hidden>
-            <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.7 15.2 14.3H0.8L8 1.7Z" fill="none" stroke="#C8891C" stroke-width="1.6" stroke-linejoin="round"></path><path d="M8 6.2v3.6" stroke="#C8891C" stroke-width="1.6" stroke-linecap="round"></path><circle cx="8" cy="12.1" r="0.95" fill="#C8891C"></circle></svg>
-            <span>Scegli una risposta.</span>
-          </p>
-        </fieldset>
-
-        <fieldset class="gruppo" aria-describedby="avviso-brand">
-          <legend class="etichetta">Quanti brand D2C avete nel vostro portfolio?</legend>
-          <div class="opzioni">
-            <input class="radio" type="radio" id="brand-a" name="brand" value="Nessuno">
-            <label class="opzione" for="brand-a">Nessuno</label>
-            <input class="radio" type="radio" id="brand-b" name="brand" value="Da 1 a 3">
-            <label class="opzione" for="brand-b">Da 1 a 3</label>
-            <input class="radio" type="radio" id="brand-c" name="brand" value="Da 4 a 10">
-            <label class="opzione" for="brand-c">Da 4 a 10</label>
-            <input class="radio" type="radio" id="brand-d" name="brand" value="Più di 10">
-            <label class="opzione" for="brand-d">Più di 10</label>
-          </div>
-          <p class="avviso" id="avviso-brand" hidden>
-            <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.7 15.2 14.3H0.8L8 1.7Z" fill="none" stroke="#C8891C" stroke-width="1.6" stroke-linejoin="round"></path><path d="M8 6.2v3.6" stroke="#C8891C" stroke-width="1.6" stroke-linecap="round"></path><circle cx="8" cy="12.1" r="0.95" fill="#C8891C"></circle></svg>
-            <span>Scegli una risposta.</span>
-          </p>
-        </fieldset>
-
-        <fieldset class="gruppo" aria-describedby="avviso-slack">
-          <legend class="etichetta">Usate Slack in agenzia?</legend>
-          <div class="opzioni">
-            <input class="radio" type="radio" id="slack-a" name="slack" value="Sì">
-            <label class="opzione" for="slack-a">Sì</label>
-            <input class="radio" type="radio" id="slack-b" name="slack" value="No ma lo useremmo">
-            <label class="opzione" for="slack-b">No ma lo useremmo</label>
-            <input class="radio" type="radio" id="slack-c" name="slack" value="No">
-            <label class="opzione" for="slack-c">No</label>
-          </div>
-          <p class="avviso" id="avviso-slack" hidden>
-            <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.7 15.2 14.3H0.8L8 1.7Z" fill="none" stroke="#C8891C" stroke-width="1.6" stroke-linejoin="round"></path><path d="M8 6.2v3.6" stroke="#C8891C" stroke-width="1.6" stroke-linecap="round"></path><circle cx="8" cy="12.1" r="0.95" fill="#C8891C"></circle></svg>
-            <span>Scegli una risposta.</span>
-          </p>
-        </fieldset>
-
-        <!-- Il nome non deve ricordare un dato personale: un campo "indirizzo" veniva riempito
-             dall'autocompletamento di Chrome, e la candidatura scartata come bot (2026-10-26) -->
-        <div class="trappola" aria-hidden="true">
-          <label>Lascia vuoto questo campo <input type="text" id="trappola" name="trappola" tabindex="-1" autocomplete="off"></label>
         </div>
 
-        <div>
-          <label class="consenso">
-            <input type="checkbox" id="consenso" name="consenso">
-            <span id="nota-consenso">Ho letto l'<a href="/privacy/#candidature">informativa privacy</a>.</span>
-          </label>
-        </div>
+        <div class="passi" id="passi">
 
-        <button class="invia" id="invia" type="submit" disabled aria-describedby="nota-consenso nota-invio">Prenota una demo</button>
-        <p class="nota-invio" id="nota-invio">Ti ricontatteremo entro 48 ore per valutare la tua richiesta e confermare i prossimi passi.</p>
+          <div class="passo" id="passo-persone" data-passo="persone" tabindex="-1">
+            <fieldset class="gruppo" aria-describedby="avviso-persone">
+              <legend class="domanda">Quante persone siete in agenzia?</legend>
+              <div class="opzioni">
+                <input class="radio" type="radio" id="persone-a" name="persone" value="Da 1 a 3">
+                <label class="opzione" for="persone-a">Da 1 a 3</label>
+                <input class="radio" type="radio" id="persone-b" name="persone" value="Da 4 a 10">
+                <label class="opzione" for="persone-b">Da 4 a 10</label>
+                <input class="radio" type="radio" id="persone-c" name="persone" value="Da 11 a 30">
+                <label class="opzione" for="persone-c">Da 11 a 30</label>
+                <input class="radio" type="radio" id="persone-d" name="persone" value="Più di 30">
+                <label class="opzione" for="persone-d">Più di 30</label>
+              </div>
+              <p class="avviso" id="avviso-persone" hidden>
+                <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.7 15.2 14.3H0.8L8 1.7Z" fill="none" stroke="#C8891C" stroke-width="1.6" stroke-linejoin="round"></path><path d="M8 6.2v3.6" stroke="#C8891C" stroke-width="1.6" stroke-linecap="round"></path><circle cx="8" cy="12.1" r="0.95" fill="#C8891C"></circle></svg>
+                <span>Scegli una risposta.</span>
+              </p>
+            </fieldset>
+          </div>
+
+          <div class="passo" id="passo-brand" data-passo="brand" tabindex="-1">
+            <fieldset class="gruppo" aria-describedby="avviso-brand">
+              <legend class="domanda">Quanti brand D2C avete nel portfolio clienti?</legend>
+              <div class="opzioni">
+                <input class="radio" type="radio" id="brand-a" name="brand" value="Nessuno">
+                <label class="opzione" for="brand-a">Nessuno</label>
+                <input class="radio" type="radio" id="brand-b" name="brand" value="Da 1 a 3">
+                <label class="opzione" for="brand-b">Da 1 a 3</label>
+                <input class="radio" type="radio" id="brand-c" name="brand" value="Da 4 a 10">
+                <label class="opzione" for="brand-c">Da 4 a 10</label>
+                <input class="radio" type="radio" id="brand-d" name="brand" value="Più di 10">
+                <label class="opzione" for="brand-d">Più di 10</label>
+              </div>
+              <p class="avviso" id="avviso-brand" hidden>
+                <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.7 15.2 14.3H0.8L8 1.7Z" fill="none" stroke="#C8891C" stroke-width="1.6" stroke-linejoin="round"></path><path d="M8 6.2v3.6" stroke="#C8891C" stroke-width="1.6" stroke-linecap="round"></path><circle cx="8" cy="12.1" r="0.95" fill="#C8891C"></circle></svg>
+                <span>Scegli una risposta.</span>
+              </p>
+            </fieldset>
+            <div class="azioni">
+              <button class="indietro" type="button" data-indietro hidden>Indietro</button>
+            </div>
+          </div>
+
+          <div class="passo" id="passo-slack" data-passo="slack" tabindex="-1">
+            <fieldset class="gruppo" aria-describedby="avviso-slack">
+              <legend class="domanda">Usate Slack come canale di comunicazione?</legend>
+              <div class="opzioni">
+                <input class="radio" type="radio" id="slack-a" name="slack" value="Sì">
+                <label class="opzione" for="slack-a">Sì</label>
+                <input class="radio" type="radio" id="slack-b" name="slack" value="No ma lo useremmo">
+                <label class="opzione" for="slack-b">No ma lo useremmo</label>
+                <input class="radio" type="radio" id="slack-c" name="slack" value="No">
+                <label class="opzione" for="slack-c">No</label>
+              </div>
+              <p class="avviso" id="avviso-slack" hidden>
+                <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.7 15.2 14.3H0.8L8 1.7Z" fill="none" stroke="#C8891C" stroke-width="1.6" stroke-linejoin="round"></path><path d="M8 6.2v3.6" stroke="#C8891C" stroke-width="1.6" stroke-linecap="round"></path><circle cx="8" cy="12.1" r="0.95" fill="#C8891C"></circle></svg>
+                <span>Scegli una risposta.</span>
+              </p>
+            </fieldset>
+            <div class="azioni">
+              <button class="indietro" type="button" data-indietro hidden>Indietro</button>
+            </div>
+          </div>
+
+          <div class="passo" id="passo-sito" data-passo="sito" tabindex="-1">
+            <label class="domanda" for="sito">Qual è il sito o il social dell'agenzia?</label>
+            <input class="campo" id="sito" name="sito" type="text" inputmode="url" autocomplete="url" aria-describedby="avviso-sito">
+            <p class="avviso" id="avviso-sito" hidden>
+              <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.7 15.2 14.3H0.8L8 1.7Z" fill="none" stroke="#C8891C" stroke-width="1.6" stroke-linejoin="round"></path><path d="M8 6.2v3.6" stroke="#C8891C" stroke-width="1.6" stroke-linecap="round"></path><circle cx="8" cy="12.1" r="0.95" fill="#C8891C"></circle></svg>
+              <span>Serve il sito o un profilo social dell'agenzia.</span>
+            </p>
+            <div class="azioni">
+              <button class="invia" type="button" data-avanti hidden>Avanti</button>
+              <button class="indietro" type="button" data-indietro hidden>Indietro</button>
+            </div>
+          </div>
+
+          <div class="passo" id="passo-nome" data-passo="nome" tabindex="-1">
+            <label class="domanda" for="nome">Come ti chiami?</label>
+            <input class="campo" id="nome" name="nome" type="text" autocomplete="name" aria-describedby="avviso-nome">
+            <p class="avviso" id="avviso-nome" hidden>
+              <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.7 15.2 14.3H0.8L8 1.7Z" fill="none" stroke="#C8891C" stroke-width="1.6" stroke-linejoin="round"></path><path d="M8 6.2v3.6" stroke="#C8891C" stroke-width="1.6" stroke-linecap="round"></path><circle cx="8" cy="12.1" r="0.95" fill="#C8891C"></circle></svg>
+              <span>Serve il tuo nome per poterti ricontattare.</span>
+            </p>
+            <div class="azioni">
+              <button class="invia" type="button" data-avanti hidden>Avanti</button>
+              <button class="indietro" type="button" data-indietro hidden>Indietro</button>
+            </div>
+          </div>
+
+          <div class="passo" id="passo-email" data-passo="email" tabindex="-1">
+            <label class="domanda" for="email">A quale email ti scriviamo?</label>
+            <input class="campo" id="email" name="email" type="email" autocomplete="email" aria-describedby="avviso-email">
+            <p class="avviso" id="avviso-email" hidden>
+              <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.7 15.2 14.3H0.8L8 1.7Z" fill="none" stroke="#C8891C" stroke-width="1.6" stroke-linejoin="round"></path><path d="M8 6.2v3.6" stroke="#C8891C" stroke-width="1.6" stroke-linecap="round"></path><circle cx="8" cy="12.1" r="0.95" fill="#C8891C"></circle></svg>
+              <span>Serve un indirizzo email valido, per esempio nome@agenzia.it</span>
+            </p>
+
+            <!-- Il nome non deve ricordare un dato personale: un campo "indirizzo" veniva riempito
+                 dall'autocompletamento di Chrome, e la candidatura scartata come bot (2026-10-26) -->
+            <div class="trappola" aria-hidden="true">
+              <label>Lascia vuoto questo campo <input type="text" id="trappola" name="trappola" tabindex="-1" autocomplete="off"></label>
+            </div>
+
+            <div style="margin-top: 20px;">
+              <label class="consenso">
+                <input type="checkbox" id="consenso" name="consenso">
+                <span id="nota-consenso">Ho letto l'<a href="/privacy/#candidature">informativa privacy</a>.</span>
+              </label>
+              <p class="avviso" id="avviso-consenso" hidden>
+                <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.7 15.2 14.3H0.8L8 1.7Z" fill="none" stroke="#C8891C" stroke-width="1.6" stroke-linejoin="round"></path><path d="M8 6.2v3.6" stroke="#C8891C" stroke-width="1.6" stroke-linecap="round"></path><circle cx="8" cy="12.1" r="0.95" fill="#C8891C"></circle></svg>
+                <span>Spunta la casella dell'informativa privacy per inviare la richiesta.</span>
+              </p>
+            </div>
+
+            <div class="azioni">
+              <button class="invia" id="invia" type="submit" aria-describedby="nota-consenso nota-invio">Prenota una demo</button>
+              <p class="nota-invio" id="nota-invio">Ti ricontatteremo entro 48 ore per valutare la tua richiesta e confermare i prossimi passi.</p>
+              <button class="indietro" type="button" data-indietro hidden>Indietro</button>
+            </div>
+          </div>
+
+        </div>
       </form>
 
       <div class="conferma" id="conferma" hidden>
@@ -426,6 +570,11 @@
       </div>
 
     </div>
+
+    <div class="spiegazione">
+      <p class="paragrafo">Luce vive dentro <strong>Slack</strong>, si collega agli strumenti del tuo team e ti aiuta a creare documenti, generare report e individuare opportunità e problemi nel business.</p>
+    </div>
+
   </div>
 
   <footer>
@@ -445,20 +594,32 @@
   var DESTINAZIONE = 'https://script.google.com/macros/s/AKfycbwGUnj3C-YujeZukyAlPSZrUqUv3f9y14Iyb1zcdDtJj1jW210wmJR4eQvDofOoNjg/exec';
   var IN_LOCALE = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
 
+  // Manda anche gli eventi dei passi al foglio, per vedere a quale domanda la
+  // gente si ferma. Da accendere solo dopo che lo script sa gestire tipo:'passo',
+  // altrimenti le righe di servizio si mescolano alle candidature vere.
+  var TRACCIA_SUL_FOGLIO = false;
+
   var modulo = document.getElementById('candidatura');
   var conferma = document.getElementById('conferma');
   var testaModulo = document.getElementById('testa-modulo');
   var consenso = document.getElementById('consenso');
   var bottone = document.getElementById('invia');
+  var avanzamento = document.getElementById('avanzamento');
+  var conteggio = document.getElementById('conteggio');
+  var pieno = document.getElementById('pieno');
+  var binario = pieno.parentNode;
+  var passi = [].slice.call(document.querySelectorAll('.passo'));
+
+  var campoNome = document.getElementById('nome');
+  var campoEmail = document.getElementById('email');
+  var campoSito = document.getElementById('sito');
+
+  var MEMORIA = 'luce_candidatura';
+  var corrente = 0;
 
   var emailValida = function (valore) {
     return /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(valore);
   };
-
-  // Il bottone resta spento finché non viene dato il consenso
-  consenso.addEventListener('change', function () {
-    bottone.disabled = !consenso.checked;
-  });
 
   var mostraAvviso = function (nomeAvviso, acceso, campo) {
     var avviso = document.getElementById('avviso-' + nomeAvviso);
@@ -483,58 +644,205 @@
     return segnato ? segnato.value : '';
   };
 
-  // Appena si corregge un campo, il suo avviso sparisce
-  ['nome', 'email', 'sito'].forEach(function (id) {
-    document.getElementById(id).addEventListener('input', function (e) {
-      if (e.target.hasAttribute('aria-invalid')) { mostraAvviso(id, false, e.target); }
+  // Le sei risposte, nell'ordine dei passi. La barra conta queste, non il passo
+  // in cui ti trovi: se torni indietro resta dov'è.
+  var risposta = function (nome) {
+    if (nome === 'persone' || nome === 'brand' || nome === 'slack') { return scelta(nome); }
+    if (nome === 'sito') { return campoSito.value.trim(); }
+    if (nome === 'nome') { return campoNome.value.trim(); }
+    if (nome === 'email') { return emailValida(campoEmail.value.trim()) ? campoEmail.value.trim() : ''; }
+    return '';
+  };
+
+  var nomiPassi = passi.map(function (p) { return p.getAttribute('data-passo'); });
+
+  var quanteRisposte = function () {
+    var n = 0;
+    nomiPassi.forEach(function (nome) { if (risposta(nome)) { n += 1; } });
+    return n;
+  };
+
+  // La misurazione. Oggi sulla pagina non c'è nessun pixel: questi eventi
+  // partono lo stesso verso chi c'è, e se domani si aggiunge un pixel
+  // funzionano senza toccare altro.
+  var traccia = function (evento, dati) {
+    var carico = { evento: evento, passo: dati && dati.passo ? dati.passo : '', risposte: quanteRisposte() };
+    try {
+      if (window.dataLayer && window.dataLayer.push) {
+        window.dataLayer.push({ event: 'luce_' + evento, passo: carico.passo, risposte: carico.risposte });
+      }
+    } catch (e) {}
+    try {
+      if (typeof window.fbq === 'function') { window.fbq('trackCustom', 'LuceModulo', carico); }
+    } catch (e) {}
+    if (TRACCIA_SUL_FOGLIO && DESTINAZIONE && navigator.sendBeacon) {
+      try {
+        carico.tipo = 'passo';
+        carico.utm_campaign = parametro('utm_campaign');
+        navigator.sendBeacon(DESTINAZIONE, new Blob([JSON.stringify(carico)], { type: 'text/plain;charset=utf-8' }));
+      } catch (e) {}
+    }
+  };
+
+  var aggiornaBarra = function () {
+    var n = quanteRisposte();
+    pieno.style.width = (n / nomiPassi.length * 100) + '%';
+    conteggio.textContent = n + ' di ' + nomiPassi.length;
+    binario.setAttribute('aria-valuenow', String(n));
+  };
+
+  var ricorda = function () {
+    try {
+      var stato = {};
+      nomiPassi.forEach(function (nome) {
+        if (nome === 'sito') { stato.sito = campoSito.value; }
+        else if (nome === 'nome') { stato.nome = campoNome.value; }
+        else if (nome === 'email') { stato.email = campoEmail.value; }
+        else { stato[nome] = scelta(nome); }
+      });
+      sessionStorage.setItem(MEMORIA, JSON.stringify(stato));
+    } catch (e) {}
+  };
+
+  var ripristina = function () {
+    try {
+      var stato = JSON.parse(sessionStorage.getItem(MEMORIA) || '{}');
+      if (stato.sito) { campoSito.value = stato.sito; }
+      if (stato.nome) { campoNome.value = stato.nome; }
+      if (stato.email) { campoEmail.value = stato.email; }
+      ['persone', 'brand', 'slack'].forEach(function (nome) {
+        if (!stato[nome]) { return; }
+        var segnato = modulo.querySelector('input[name="' + nome + '"][value="' + stato[nome] + '"]');
+        if (segnato) { segnato.checked = true; }
+      });
+    } catch (e) {}
+  };
+
+  var vai = function (indice, daTastiera) {
+    corrente = Math.max(0, Math.min(indice, passi.length - 1));
+    passi.forEach(function (passo, i) {
+      passo.hidden = i !== corrente;
+      var indietro = passo.querySelector('[data-indietro]');
+      if (indietro) { indietro.hidden = corrente === 0; }
+      var avanti = passo.querySelector('[data-avanti]');
+      if (avanti) { avanti.hidden = false; }
+    });
+    aggiornaBarra();
+    traccia('passo_mostrato', { passo: nomiPassi[corrente] });
+
+    var campo = passi[corrente].querySelector('.campo');
+    // Su telefono niente fuoco automatico: la tastiera coprirebbe la domanda
+    // preventScroll: senza, mettere il fuoco trascina la pagina e all'apertura
+    // il marchio finisce sopra il bordo dello schermo
+    if (campo && daTastiera !== false && window.matchMedia('(min-width: 1040px)').matches) {
+      campo.focus({ preventScroll: true });
+    } else if (daTastiera !== false) {
+      passi[corrente].focus({ preventScroll: true });
+    }
+  };
+
+  var passoValido = function (indice) {
+    var nome = nomiPassi[indice];
+    var valido = !!risposta(nome);
+    if (nome === 'sito') { mostraAvviso('sito', !valido, campoSito); }
+    else if (nome === 'nome') { mostraAvviso('nome', !valido, campoNome); }
+    else if (nome === 'email') { mostraAvviso('email', !valido, campoEmail); }
+    else { mostraAvviso(nome, !valido); }
+    return valido;
+  };
+
+  var avanza = function () {
+    if (!passoValido(corrente)) { return; }
+    traccia('passo_completato', { passo: nomiPassi[corrente] });
+    ricorda();
+    if (corrente < passi.length - 1) { vai(corrente + 1); }
+  };
+
+  // Da qui in poi la pagina funziona a passi. Se questo script non parte,
+  // restano tutte le domande visibili e il modulo si invia lo stesso.
+  modulo.classList.add('a-passi');
+  avanzamento.hidden = false;
+  conteggio.hidden = false;
+  ripristina();
+
+  // Riparte dalla prima domanda ancora senza risposta
+  var primaVuota = 0;
+  for (var i = 0; i < nomiPassi.length; i += 1) {
+    if (!risposta(nomiPassi[i])) { primaVuota = i; break; }
+    primaVuota = i;
+  }
+  vai(primaVuota, false);
+  traccia('pagina_aperta', {});
+
+  // Le tre domande a tocco vanno avanti da sole
+  ['persone', 'brand', 'slack'].forEach(function (nome) {
+    modulo.querySelectorAll('input[name="' + nome + '"]').forEach(function (radio) {
+      radio.addEventListener('change', function () {
+        mostraAvviso(nome, false);
+        aggiornaBarra();
+        ricorda();
+        traccia('passo_completato', { passo: nome });
+        if (corrente < passi.length - 1) {
+          window.setTimeout(function () { vai(corrente + 1); }, 260);
+        }
+      });
     });
   });
-  ['persone', 'brand', 'slack'].forEach(function (nomeGruppo) {
-    modulo.querySelectorAll('input[name="' + nomeGruppo + '"]').forEach(function (radio) {
-      radio.addEventListener('change', function () { mostraAvviso(nomeGruppo, false); });
+
+  // Appena si corregge un campo, il suo avviso sparisce e la barra si aggiorna
+  [campoNome, campoEmail, campoSito].forEach(function (campo) {
+    campo.addEventListener('input', function () {
+      if (campo.hasAttribute('aria-invalid')) { mostraAvviso(campo.id, false, campo); }
+      aggiornaBarra();
+    });
+    campo.addEventListener('keydown', function (evento) {
+      if (evento.key !== 'Enter') { return; }
+      // Invio nei campi intermedi vuol dire "avanti", non "invia"
+      if (corrente < passi.length - 1) {
+        evento.preventDefault();
+        avanza();
+      }
+    });
+  });
+
+  consenso.addEventListener('change', function () {
+    if (consenso.checked) { mostraAvviso('consenso', false); }
+  });
+
+  modulo.querySelectorAll('[data-avanti]').forEach(function (b) {
+    b.addEventListener('click', avanza);
+  });
+  modulo.querySelectorAll('[data-indietro]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      ricorda();
+      if (corrente > 0) { vai(corrente - 1); }
     });
   });
 
   modulo.addEventListener('submit', function (evento) {
     evento.preventDefault();
+    traccia('invio_tentato', { passo: nomiPassi[corrente] });
 
-    var campoNome = document.getElementById('nome');
-    var campoEmail = document.getElementById('email');
-    var campoSito = document.getElementById('sito');
-
-    var nome = campoNome.value.trim();
-    var email = campoEmail.value.trim();
-    var sito = campoSito.value.trim();
-
-    var problemi = [];
-
-    if (!nome) { problemi.push('nome'); }
-    mostraAvviso('nome', !nome, campoNome);
-
-    if (!emailValida(email)) { problemi.push('email'); }
-    mostraAvviso('email', !emailValida(email), campoEmail);
-
-    if (!sito) { problemi.push('sito'); }
-    mostraAvviso('sito', !sito, campoSito);
-
-    ['persone', 'brand', 'slack'].forEach(function (nomeGruppo) {
-      var vuoto = !scelta(nomeGruppo);
-      if (vuoto) { problemi.push(nomeGruppo); }
-      mostraAvviso(nomeGruppo, vuoto);
-    });
-
-    if (!consenso.checked) { return; }
-
-    if (problemi.length > 0) {
-      var primo = document.getElementById(problemi[0]) || modulo.querySelector('input[name="' + problemi[0] + '"]');
-      if (primo && primo.focus) { primo.focus(); }
+    // Prima il consenso: senza, non si invia niente
+    if (!consenso.checked) {
+      mostraAvviso('consenso', true);
+      consenso.focus();
       return;
     }
 
+    // Poi tutte e sei le risposte: al primo buco si torna a quella domanda
+    for (var k = 0; k < nomiPassi.length; k += 1) {
+      if (!risposta(nomiPassi[k])) {
+        vai(k);
+        passoValido(k);
+        return;
+      }
+    }
+
     var candidatura = {
-      nome: nome,
-      email: email,
-      sito: sito,
+      nome: campoNome.value.trim(),
+      email: campoEmail.value.trim(),
+      sito: campoSito.value.trim(),
       persone: scelta('persone'),
       brand: scelta('brand'),
       slack: scelta('slack'),
@@ -550,16 +858,19 @@
 
     var nonInviata = function () {
       bottone.disabled = false;
+      traccia('invio_fallito', {});
       alert('Non siamo riusciti a inviare la richiesta. Riprova, oppure scrivici a info@goldenhourai.it');
     };
 
     var passaAllaConferma = function () {
+      try { sessionStorage.removeItem(MEMORIA); } catch (e) {}
       modulo.hidden = true;
       if (testaModulo) { testaModulo.hidden = true; }
       conferma.hidden = false;
       conferma.classList.add('dissolve');
       conferma.setAttribute('role', 'status');
       conferma.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      traccia('invio_riuscito', {});
     };
 
     if (!DESTINAZIONE) {
