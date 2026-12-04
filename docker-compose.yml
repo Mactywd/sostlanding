@@ -27,6 +27,20 @@ services:
       - "traefik.http.routers.goldenhourai.tls=true"
       - "traefik.http.routers.goldenhourai.tls.certresolver=letsencrypt"
       - "traefik.http.services.goldenhourai.loadbalancer.server.port=80"
+      # www.goldenhourai.it -> 301 verso goldenhourai.it, stesso percorso.
+      # Serve il record DNS `www` su Cloudflare PRIMA del deploy: senza, Let's
+      # Encrypt non riesce a emettere il certificato per www e il router resta
+      # senza TLS. Cambiando questo file serve `docker compose up -d --force-recreate`.
+      # Nel compose `$$` e' un `$` letterale; `\\.` nella stringa YAML e' `\.`.
+      - "traefik.http.routers.goldenhourai-www.rule=Host(`www.goldenhourai.it`)"
+      - "traefik.http.routers.goldenhourai-www.entrypoints=websecure"
+      - "traefik.http.routers.goldenhourai-www.tls=true"
+      - "traefik.http.routers.goldenhourai-www.tls.certresolver=letsencrypt"
+      - "traefik.http.routers.goldenhourai-www.service=goldenhourai"
+      - "traefik.http.routers.goldenhourai-www.middlewares=goldenhourai-www-redirect"
+      - "traefik.http.middlewares.goldenhourai-www-redirect.redirectregex.regex=^https?://www\\.goldenhourai\\.it/(.*)"
+      - "traefik.http.middlewares.goldenhourai-www-redirect.redirectregex.replacement=https://goldenhourai.it/$${1}"
+      - "traefik.http.middlewares.goldenhourai-www-redirect.redirectregex.permanent=true"
 
 networks:
   traefik-public:
