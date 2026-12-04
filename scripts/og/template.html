@@ -1,0 +1,72 @@
+<!doctype html>
+<!-- Modello delle immagini Open Graph (1200x630). Lo apre scripts/make-og.sh con
+     chromium headless, passando i testi e la palette nella query string:
+     ?theme=gold|green|luce&name=...&line=...&kicker=...
+     I font sono quelli self-hosted del sito, caricati con un percorso relativo:
+     niente richieste esterne. Fuori da html/: non va servito. -->
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: 'Playfair Display'; font-weight: 400 700; src: url(../../html/assets/fonts/playfair-display-normal-latin.woff2) format('woff2'); }
+  @font-face { font-family: 'Playfair Display'; font-weight: 400 700; src: url(../../html/assets/fonts/playfair-display-normal-latin-ext.woff2) format('woff2'); unicode-range: U+0100-024F; }
+  @font-face { font-family: 'Inter Tight'; font-weight: 400 700; src: url(../../html/assets/fonts/inter-tight-normal-latin.woff2) format('woff2'); }
+  @font-face { font-family: 'Inter Tight'; font-weight: 400 700; src: url(../../html/assets/fonts/inter-tight-normal-latin-ext.woff2) format('woff2'); unicode-range: U+0100-024F; }
+
+  /* Palette per pagina: oro per la main landing, verde per le sotto-landing
+     (shared.css), i colori del video per Luce (luce/styles.css). */
+  body.gold  { --bg: #FAF7F0; --bg2: #F2ECDF; --ink: #1F1A14; --muted: #4A4136; --accent: #D4A23B; --accent2: #B7841F; --line: #E6DFCF; }
+  body.green { --bg: #FAFAF7; --bg2: #EEF6EE; --ink: #181510; --muted: #5A6460; --accent: #186628; --accent2: #0E3F1B; --line: #DDE3DF; }
+  body.luce  { --bg: #FBF5DF; --bg2: #EBF3E6; --ink: #22291F; --muted: #3E4A38; --accent: #2F5F2E; --accent2: #F2B62E; --line: #E3DDC4; }
+
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    background:
+      radial-gradient(60% 80% at 92% 10%, color-mix(in oklab, var(--accent2) 18%, transparent), transparent 70%),
+      radial-gradient(50% 70% at 0% 100%, color-mix(in oklab, var(--accent) 10%, transparent), transparent 70%),
+      var(--bg);
+    color: var(--ink);
+    font-family: 'Inter Tight', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .frame {
+    position: absolute; inset: 40px;
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    padding: 64px 72px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .top { display: flex; align-items: center; gap: 16px; }
+  .top img { width: 56px; height: 56px; object-fit: contain; }
+  .top span { font-weight: 600; font-size: 24px; letter-spacing: -0.01em; }
+  .kicker {
+    font-size: 20px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--accent); font-weight: 600; margin-bottom: 18px;
+  }
+  .name {
+    font-family: 'Playfair Display', Georgia, serif; font-weight: 700;
+    font-size: 104px; line-height: 1; letter-spacing: -0.02em; margin: 0 0 22px;
+  }
+  body.gold .name { font-weight: 500; font-size: 84px; line-height: 1.05; }
+  .line { font-size: 30px; line-height: 1.35; color: var(--muted); max-width: 900px; margin: 0; }
+  .bar { height: 6px; width: 120px; border-radius: 3px; background: var(--accent); }
+  body.luce .bar { background: var(--accent2); }
+</style>
+</head>
+<body>
+  <div class="frame">
+    <div class="top"><img src="../../html/assets/favicon.png" alt=""><span>Golden Hour AI</span></div>
+    <div>
+      <div class="kicker" id="kicker"></div>
+      <h1 class="name" id="name"></h1>
+      <p class="line" id="line"></p>
+    </div>
+    <div class="bar"></div>
+  </div>
+<script>
+  const q = new URLSearchParams(location.search);
+  document.body.className = q.get('theme') || 'green';
+  for (const k of ['kicker', 'name', 'line']) document.getElementById(k).textContent = q.get(k) || '';
+</script>
+</body>
+</html>
