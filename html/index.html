@@ -623,6 +623,9 @@
 
   /* Fragrance reveal card (Atelier) */
   .frag-reveal { display: flex; flex-direction: column; gap: 14px; }
+
+  /* Schermata vera dentro uno specchietto (Didattica AI) */
+  .pv-shot img { width: 100%; height: auto; border-radius: var(--r-md); border: 1px solid var(--line); }
   .frag-name { font-family: 'Playfair Display', Georgia, serif; font-size: 22px; font-style: italic; color: var(--ink); letter-spacing: -0.01em; }
   .frag-layers { display: flex; flex-direction: column; gap: 6px; }
   .frag-layer { display: flex; gap: 12px; align-items: flex-start; font-size: 12.5px; padding: 9px 12px; border-radius: 8px; background: var(--cream-2); }
@@ -1049,8 +1052,32 @@
       </div>
     </div>
 
-    <!-- Luxury & Retail (Atelier) -->
+    <!-- Didattica AI: animazioni di matematica per scuole e docenti. Niente
+         metriche. L'immagine e' una schermata vera dell'app, servita da noi. -->
     <div class="product">
+      <div class="product-text">
+        <div class="product-vertical"><span class="sq"></span><span data-i18n="products.p5.vertical">Education</span></div>
+        <h3>Didattica AI</h3>
+        <p class="lede" data-i18n="products.p5.lede">Animazioni interattive di matematica per scuole e docenti. Ogni argomento è un percorso a tappe, con una spiegazione breve, la formula, i controlli per cambiare i valori e una scena 3D da manipolare. Alla fine, esercizi con la soluzione svolta.</p>
+        <a href="/didattica/" class="btn-gold btn-to-product" data-config="didattica" style="margin-top:16px;display:inline-flex;width:fit-content">
+          <span data-i18n="products.p5.cta">Scopri Didattica AI</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+
+      <div class="product-visual">
+        <div class="pv pv-shot">
+          <div class="pv-head">
+            <span class="title">Didattica AI · Solidi di rotazione</span>
+            <span class="tag">Tappa 4 di 6</span>
+          </div>
+          <img src="/didattica/assets/solido-di-rotazione.jpg" width="1280" height="800" loading="lazy" alt="Schermata di Didattica AI: la tappa «Una fetta sola» dell'animazione sui solidi di rotazione, con spiegazione, formula, solido in 3D e controlli."/>
+        </div>
+      </div>
+    </div>
+
+    <!-- Luxury & Retail (Atelier) -->
+    <div class="product reverse">
       <div class="product-text">
         <div class="product-vertical"><span class="sq"></span><span data-i18n="products.p3.vertical">Luxury &amp; Retail</span></div>
         <h3 data-i18n="products.p3.name">Atelier</h3>
@@ -1101,7 +1128,7 @@
          misurati ne' una citazione reale e attribuibile. Vedi Regole
          editoriali in CLAUDE.md: meglio una scheda piu' corta che una
          metrica decorativa. -->
-    <div class="product reverse">
+    <div class="product">
       <div class="product-text">
         <div class="product-vertical"><span class="sq"></span><span data-i18n="products.p4.vertical">Assistente AI</span></div>
         <h3 data-i18n="products.p4.name">Luce</h3>
@@ -1317,6 +1344,10 @@
       "products.p3.m1": "DA RACCONTO A PROFILO OLFATTIVO",
       "products.p3.cta": "Scopri Atelier",
 
+      "products.p5.vertical": "Education",
+      "products.p5.lede": "Animazioni interattive di matematica per scuole e docenti. Ogni argomento è un percorso a tappe, con una spiegazione breve, la formula, i controlli per cambiare i valori e una scena 3D da manipolare. Alla fine, esercizi con la soluzione svolta.",
+      "products.p5.cta": "Scopri Didattica AI",
+
       "products.p4.vertical": "Assistente AI",
       "products.p4.name": "Luce",
       "products.p4.lede": "Un assistente AI che lavora dentro Slack, per le piccole e medie imprese. Risponde nei canali, prepara report e file, conosce l'azienda dalla sua knowledge base e usa le app collegate solo con i permessi che l'azienda decide, azione per azione.",
@@ -1410,6 +1441,10 @@
       "products.p3.lede": "Our AI platform for luxury perfumeries and ateliers. A conversational experience turns the customer's memories into a unique olfactory composition. No technical expertise, no extra staff.",
       "products.p3.m1": "FROM STORY TO FRAGRANCE PROFILE",
       "products.p3.cta": "Discover Atelier",
+
+      "products.p5.vertical": "Education",
+      "products.p5.lede": "Interactive maths animations for schools and teachers. Each topic is a step-by-step path, with a short explanation, the formula, controls to change the values and a 3D scene to manipulate. At the end, exercises with worked solutions.",
+      "products.p5.cta": "Discover Didattica AI",
 
       "products.p4.vertical": "AI assistant",
       "products.p4.name": "Luce",

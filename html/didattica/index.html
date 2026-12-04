@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Didattica AI · GoldenHour AI</title>
+  <meta name="description" content="Didattica AI: animazioni interattive di matematica per scuole e docenti. Percorsi a tappe con spiegazione, formula, controlli e scena 3D, ed esercizi con la soluzione svolta."/>
+
+  <link rel="icon" href="/assets/favicon.png" type="image/png"/>
+
+  <link rel="preload" href="/assets/fonts.css?v=6d4bf372" as="style"/>
+  <link href="/assets/fonts.css?v=6d4bf372" rel="stylesheet"/>
+
+  <link rel="stylesheet" href="../shared.css?v=8922ee96"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container row">
+      <a href="/" class="brand" aria-label="GoldenHour AI · Didattica AI">
+        <span>GoldenHour AI</span>
+        <span class="sep">/</span>
+        <span class="product">Didattica AI</span>
+      </a>
+      <nav class="nav-links" aria-label="Navigazione principale">
+        <a href="#funzioni">Funzioni</a>
+        <a href="#schermate">Schermate</a>
+        <a href="#argomenti">Gli argomenti</a>
+        <a href="#contatti">Contatti</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Cambia tema">
+          <svg id="themeIconLight" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg id="themeIconDark" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <a href="#contatti" class="btn btn-primary btn-sm">Prenota una call</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+
+      <div class="hero-logo">
+        <img src="assets/logo_with_tagline.png" alt="GoldenHour AI"/>
+      </div>
+
+      <span class="eyebrow">Per scuole e docenti</span>
+      <h1>Didattica AI</h1>
+      <p class="lead">
+        Animazioni interattive di matematica. Ogni animazione è un percorso a tappe: a ogni tappa una spiegazione breve, la formula, i controlli per cambiare i valori e una scena 3D da ruotare e manipolare. Alla fine ci sono gli esercizi, con la soluzione svolta.
+      </p>
+      <div class="hero-cta">
+        <a href="#contatti" class="btn btn-primary">
+          Prenota una call
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#argomenti" class="btn btn-ghost">Gli argomenti</a>
+      </div>
+      <div class="hero-meta">
+        <span>20 animazioni in 7 aree</span>
+        <span class="dot"></span>
+        <span>Esercizi con la soluzione svolta</span>
+        <span class="dot"></span>
+        <span>In italiano</span>
+      </div>
+
+      <!-- Schermata vera dell'app, servita da noi (nessuna demo pubblica). -->
+      <div class="mockup-wrap">
+        <figure class="shot">
+          <img src="assets/solido-di-rotazione.jpg" width="1280" height="800" alt="Didattica AI, animazione sui solidi di rotazione: la tappa «Una fetta sola», con la spiegazione e la formula a sinistra, il solido diviso in fette al centro e i controlli a destra."/>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- FUNZIONI -->
+  <section class="features" id="funzioni">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Funzioni</span>
+        <h2>Com'è fatta un'animazione</h2>
+        <p>Tutte le animazioni hanno la stessa struttura, così chi ne ha usata una sa già muoversi nelle altre.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature">
+          <div class="ico">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 12h3M14 12h3"/></svg>
+          </div>
+          <h3>Percorso a tappe</h3>
+          <p>Ogni argomento è diviso in tappe brevi, da seguire in ordine. Ogni tappa ha un titolo, una spiegazione di poche righe e una cosa da fare sulla scena.</p>
+        </div>
+        <div class="feature">
+          <div class="ico">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5h12l-6 7 6 7H4v-2"/></svg>
+          </div>
+          <h3>La formula della tappa</h3>
+          <p>Accanto alla spiegazione c'è la formula di quel passaggio, in notazione matematica.</p>
+        </div>
+        <div class="feature">
+          <div class="ico">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>
+          </div>
+          <h3>Controlli</h3>
+          <p>Cursori, funzioni da scrivere, scelte, interruttori, matrici e funzioni a tratti. Cambiando un valore, la scena e i numeri si aggiornano subito.</p>
+        </div>
+        <div class="feature">
+          <div class="ico">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/></svg>
+          </div>
+          <h3>Scena 3D</h3>
+          <p>La scena si ruota con il mouse, e alcuni elementi si trascinano per cambiare la figura. Dove serve, si passa dalla vista 3D a quella 2D.</p>
+        </div>
+        <div class="feature">
+          <div class="ico">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </div>
+          <h3>Esercizi</h3>
+          <p>L'ultima tappa, «Hai capito?», propone esercizi su tutte le tappe precedenti, ognuno con la risposta e la soluzione svolta.</p>
+        </div>
+        <div class="feature">
+          <div class="ico">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          </div>
+          <h3>Link a una tappa</h3>
+          <p>Un link può riaprire una tappa precisa, con i valori scelti e la vista 2D o 3D: per esempio per mandare agli studenti il punto da cui ripartire.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COME FUNZIONA -->
+  <section class="how" id="come-funziona">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Come funziona</span>
+        <h2>Numeri calcolati, non approssimati a occhio</h2>
+        <p>Le scene mostrano anche i valori: volumi, aree, errori. Se un valore non si può calcolare in modo affidabile, l'animazione lo dice invece di mostrare un numero plausibile ma sbagliato.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <span class="num">1</span>
+          <h3>Si sceglie l'argomento</h3>
+          <p>Dal menu, diviso per aree. Ogni animazione si apre nel browser, senza installare niente.</p>
+        </div>
+        <div class="step">
+          <span class="num">2</span>
+          <h3>Si seguono le tappe</h3>
+          <p>Si legge la spiegazione, si prova sulla scena quello che chiede la tappa e si osserva come cambiano figura, formula e valori.</p>
+        </div>
+        <div class="step">
+          <span class="num">3</span>
+          <h3>Si verifica</h3>
+          <p>Gli esercizi finali ripassano ogni tappa.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERIA -->
+  <section class="gallery" id="schermate">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Schermate</span>
+        <h2>Due tappe, così come appaiono nell'app</h2>
+        <p>Schermate prese dall'app, senza ritocchi.</p>
+      </div>
+      <div class="gallery-grid">
+        <figure>
+          <div class="shot"><img src="assets/superfici-sezioni.jpg" width="1280" height="800" loading="lazy" alt="Animazione sulle superfici: la tappa «Tagliare per capire», con una superficie a sella tagliata da un piano verticale e il cursore per muovere il piano."/></div>
+          <figcaption><strong>Superfici, sezioni e curve di livello.</strong> Un piano taglia la superficie: sul taglio resta una funzione di una variabile sola. Il piano si muove con un cursore.</figcaption>
+        </figure>
+        <figure>
+          <div class="shot"><img src="assets/gusci-cilindrici.jpg" width="1280" height="800" loading="lazy" alt="Animazione sul metodo dei gusci cilindrici: la tappa «Il guscio si srotola», con un guscio cilindrico accanto alla curva e i valori di raggio, altezza e volume."/></div>
+          <figcaption><strong>Il metodo dei gusci cilindrici.</strong> Il guscio si taglia e si srotola come un foglio: raggio, altezza, spessore e volume si leggono accanto alla scena.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARGOMENTI -->
+  <section class="topics" id="argomenti">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Gli argomenti</span>
+        <h2>Le animazioni disponibili</h2>
+        <p>Venti animazioni, divise per area come nel menu dell'app.</p>
+      </div>
+      <div class="topics-grid">
+        <div class="topic-group">
+          <h3>Solidi e volumi</h3>
+          <ul>
+            <li>Solidi di rotazione attorno all'asse x</li>
+            <li>Solidi di rotazione attorno a un asse qualsiasi</li>
+            <li>Il buco al centro</li>
+            <li>Il metodo dei gusci cilindrici</li>
+            <li>Solidi a sezioni note</li>
+          </ul>
+        </div>
+        <div class="topic-group">
+          <h3>Derivate e integrali</h3>
+          <ul>
+            <li>Dalla secante alla tangente</li>
+            <li>Somme di Riemann</li>
+            <li>L'area fra due curve</li>
+            <li>Integrali impropri</li>
+          </ul>
+        </div>
+        <div class="topic-group">
+          <h3>Funzioni e geometria</h3>
+          <ul>
+            <li>La circonferenza e la sinusoide</li>
+            <li>Le funzioni iperboliche</li>
+            <li>Superfici, sezioni e curve di livello</li>
+            <li>Rette e piani nello spazio</li>
+          </ul>
+        </div>
+        <div class="topic-group">
+          <h3>Numeri e trasformazioni</h3>
+          <ul>
+            <li>Il piano dei numeri complessi</li>
+            <li>Trasformazioni lineari del piano</li>
+            <li>Contare in un'altra base</li>
+          </ul>
+        </div>
+        <div class="topic-group">
+          <h3>Successioni e serie</h3>
+          <ul>
+            <li>Sommare infiniti pezzi</li>
+          </ul>
+          <h3 style="margin-top:20px">Probabilità e statistica</h3>
+          <ul>
+            <li>Il caso e i grandi numeri</li>
+          </ul>
+        </div>
+        <div class="topic-group">
+          <h3>Fisica</h3>
+          <ul>
+            <li>La compressione di un gas</li>
+            <li>Il paradosso di Bell</li>
+          </ul>
+        </div>
+      </div>
+      <p class="topics-note">Se alla tua scuola serve un argomento che non c'è, possiamo parlarne.</p>
+    </div>
+  </section>
+
+  <!-- CONTATTI -->
+  <section class="contact" id="contatti">
+    <div class="container contact-grid">
+      <div class="contact-info">
+        <span class="eyebrow">Contatti</span>
+        <h2>Parliamo della tua scuola</h2>
+        <p>Mezz'ora per vedere le animazioni su un argomento del tuo programma e capire come usarle con le tue classi. Se non è lo strumento giusto per voi, lo diciamo.</p>
+        <div class="contact-meta">
+          <div class="row">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l1.5 3.5L20 9l-3.5 1.5L15 14l-1.5-3.5L10 9l3.5-1.5L15 4z"/><path d="M3 21l9-9"/></svg>
+            <span>Mezz'ora, senza presentazione commerciale</span>
+          </div>
+          <div class="row">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+            <a href="mailto:info@goldenhourai.it" data-config="emailMain">info@goldenhourai.it</a>
+          </div>
+          <div class="row">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-7 7-12a7 7 0 1 0-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            <span>Supporto in italiano · team in Italia</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="calendly-card">
+        <div id="calendlyWidget" style="min-width:280px;height:700px;">
+          <div class="cal-consent">
+            <svg class="ico" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+            <div class="t">Prenota una call</div>
+            <p class="d">Il calendario è ospitato da Calendly. Caricandolo, il browser si collega a calendly.com, che riceve il tuo indirizzo IP e imposta i propri cookie. Finché non lo carichi, verso Calendly non parte nessuna richiesta.</p>
+            <button type="button" class="btn btn-primary" id="calLoad">Mostra il calendario</button>
+            <a class="alt" id="calDirect" href="#" target="_blank" rel="noopener">Oppure aprilo su calendly.com</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="foot-grid">
+
+        <div class="foot-brand-col">
+          <div class="foot-brand">
+            <img src="assets/goldenhour-symbol.png" alt=""/>
+            <span>Golden Hour AI</span>
+          </div>
+          <p class="foot-payoff">Reclaim your time.</p>
+          <p class="foot-desc">Portiamo l'AI dentro le PMI. Educhiamo, mappiamo, costruiamo un passo alla volta, al fianco di chi guida l'azienda.</p>
+        </div>
+
+        <div>
+          <h4>Community</h4>
+          <ul>
+            <li><a href="https://sainet.it" data-config="sainet"><span class="foot-sainet"><span class="pip"></span>SAINET · Siena AI Network</span></a></li>
+          </ul>
+          <h4>Navigazione</h4>
+          <ul>
+            <li><a href="https://goldenhourai.it/#method" data-config="siteRoot" data-config-hash="/#method">Metodo</a></li>
+            <li><a href="https://goldenhourai.it/#products" data-config="siteRoot" data-config-hash="/#products">Prodotti</a></li>
+            <li><a href="https://goldenhourai.it/#contact" data-config="siteRoot" data-config-hash="/#contact">Prenota una call</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Prodotti</h4>
+          <ul>
+            <li><a href="/cezanne/" data-config="cezanne">Cezànne · Assistente clienti</a></li>
+            <li><a href="/aurora" data-config="aurora">Aurora · Education</a></li>
+            <li><a href="/didattica/" data-config="didattica">Didattica AI · Education</a></li>
+            <li><a href="/atelier" data-config="atelier">Atelier · Luxury &amp; Retail</a></li>
+            <li><a href="/luce/" data-config="luce">Luce</a></li>
+            <li><a href="/workshop/" data-config="workshops">Workshop</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Contatti</h4>
+          <ul>
+            <li>Sede legale<br/><span>Siena, Toscana, Italia</span></li>
+            <li><a href="mailto:info@goldenhourai.it" data-config="emailMain">info@goldenhourai.it</a></li>
+          </ul>
+        </div>
+
+      </div>
+      <div class="foot-bottom">
+        <span>© 2026 Golden Hour AI · Simone Mattera · P.IVA 01556970521</span>
+        <span><a href="/privacy/" data-config="privacy">Privacy</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/config.js"></script>
+  <script>
+    // Config — stesso blocco su tutte le pagine: se cambia qui, cambia anche
+    // in html/index.html, nelle altre sotto-landing e in template.html.
+    (function() {
+      const cfg = window.SITE_CONFIG;
+      if (!cfg) return;
+      // Link: data-config="<nome>" -> chiave URL in SITE_CONFIG.
+      const links = { sainet: 'sainetUrl', workshops: 'workshopsUrl', aurora: 'urlAurora', atelier: 'urlAtelier', privacy: 'urlPrivacy', luce: 'urlLuce', lucePrivacy: 'urlLucePrivacy', luceTermini: 'urlLuceTermini', cezanne: 'urlCezanne', didattica: 'urlDidattica' };
+      Object.keys(links).forEach(name => {
+        const url = cfg[links[name]];
+        // '#' e' il segnaposto di un URL non ancora deciso: meglio lasciare
+        // l'href com'e' che promettere una destinazione che non esiste.
+        if (!url || url === '#') return;
+        document.querySelectorAll('[data-config="' + name + '"]').forEach(el => { el.href = url; });
+      });
+      // Email: href e testo insieme, cosi' l'indirizzo mostrato non puo'
+      // divergere da quello che si apre nel client di posta.
+      ['emailMain', 'emailAurora', 'emailAtelier'].forEach(key => {
+        if (!cfg[key]) return;
+        document.querySelectorAll('[data-config="' + key + '"]').forEach(el => {
+          el.href = 'mailto:' + cfg[key];
+          el.textContent = cfg[key];
+        });
+      });
+      // Usato dalle sotto-landing per tornare a una sezione della main landing.
+      document.querySelectorAll('[data-config="siteRoot"]').forEach(el => {
+        el.href = cfg.siteRoot + (el.dataset.configHash || '');
+      });
+    })();
+
+    // Theme toggle
+    (function () {
+      const toggle = document.getElementById('themeToggle');
+      const iconLight = document.getElementById('themeIconLight');
+      const iconDark  = document.getElementById('themeIconDark');
+      const html = document.documentElement;
+
+      const saved = localStorage.getItem('gh-theme') || 'light';
+      html.setAttribute('data-theme', saved);
+      if (saved === 'dark') {
+        iconLight.style.display = 'none';
+        iconDark.style.display  = 'block';
+      }
+
+      toggle.addEventListener('click', () => {
+        const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        html.setAttribute('data-theme', next);
+        localStorage.setItem('gh-theme', next);
+        iconLight.style.display = next === 'dark' ? 'none'  : 'block';
+        iconDark.style.display  = next === 'dark' ? 'block' : 'none';
+      });
+    })();
+
+    // Calendly a due clic. Il widget non e' nella pagina: al posto suo c'e' un
+    // segnaposto che dice cosa succede caricandolo. Finche' non si clicca, il
+    // browser non contatta calendly.com, quindi niente IP e niente cookie verso
+    // un terzo. Il clic e' il consenso, ed e' per questo che possiamo passare
+    // hide_gdpr_banner: l'informativa l'ha gia' data il segnaposto.
+    (function () {
+      const holder = document.getElementById('calendlyWidget');
+      const btn = document.getElementById('calLoad');
+      const direct = document.getElementById('calDirect');
+      const calUrl = (window.SITE_CONFIG && window.SITE_CONFIG.calendarUrl) || 'https://calendly.com/goldenhourai/discovery-call';
+      if (direct) direct.href = calUrl;
+      if (!holder || !btn) return;
+      btn.addEventListener('click', () => {
+        holder.innerHTML = '';
+        const w = document.createElement('div');
+        w.className = 'calendly-inline-widget';
+        w.style.cssText = 'min-width:280px;height:700px;';
+        w.setAttribute('data-url', calUrl + '?hide_gdpr_banner=1&primary_color=186628');
+        holder.appendChild(w);
+        // widget.js inizializza i .calendly-inline-widget che trova al
+        // caricamento, quindi va aggiunto dopo che il div e' nel DOM.
+        const s = document.createElement('script');
+        s.src = 'https://assets.calendly.com/assets/external/widget.js';
+        s.async = true;
+        document.body.appendChild(s);
+      }, { once: true });
+    })();
+  </script>
+</body>
+</html>

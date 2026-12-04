@@ -8,6 +8,7 @@ window.SITE_CONFIG = {
   urlAurora:       '/aurora',
   urlAtelier:      '/atelier',
   urlCezanne:      '/cezanne/',
+  urlDidattica:    '/didattica/',
   urlPrivacy:      '/privacy/',
   urlLuce:         '/luce/',
   urlLucePrivacy:  '/luce/privacy/',
