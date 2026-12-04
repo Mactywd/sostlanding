@@ -7,6 +7,7 @@ window.SITE_CONFIG = {
   siteRoot:        'https://goldenhourai.it',
   urlAurora:       '/aurora',
   urlAtelier:      '/atelier',
+  urlCezanne:      '/cezanne/',
   urlPrivacy:      '/privacy/',
   urlLuce:         '/luce/',
   urlLucePrivacy:  '/luce/privacy/',
