@@ -430,6 +430,13 @@
     color: var(--ink-2);
   }
   .method-card li svg { width: 16px; height: 16px; color: var(--forest); flex-shrink: 0; margin-top: 3px; }
+  .method-link {
+    display: inline-flex; gap: 6px; align-items: center;
+    margin-top: 18px; font-size: 14.5px; font-weight: 600;
+    color: var(--forest-deep);
+    border-bottom: 1px solid transparent;
+  }
+  .method-link:hover { color: var(--forest-deep); border-bottom-color: currentColor; }
 
   .method-arrow {
     display: flex; align-items: center; justify-content: center;
@@ -896,10 +903,11 @@
         <h3 data-i18n="method.01.title">Workshop in azienda</h3>
         <p data-i18n="method.01.desc">Lavoriamo con il tuo team per togliere paura e mistero. Mostriamo casi concreti del tuo settore, prima di toccare un solo processo.</p>
         <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="method.01.b1">Mezza giornata, in presenza</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="method.01.b1">Durata su misura, in sede o da remoto</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="method.01.b2">Esempi del tuo settore</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="method.01.b3">Coinvolgiamo leadership e staff</span></li>
         </ul>
+        <a href="/workshop/" class="method-link" data-config="workshops"><span data-i18n="method.01.link">Scopri i workshop</span> <span aria-hidden="true">→</span></a>
       </article>
 
       <article class="method-card">
@@ -1307,9 +1315,10 @@
       "method.01.role": "Education",
       "method.01.title": "Workshop in azienda",
       "method.01.desc": "Lavoriamo con il tuo team per togliere paura e mistero. Mostriamo casi concreti del tuo settore, prima di toccare un solo processo.",
-      "method.01.b1": "Mezza giornata, in presenza",
+      "method.01.b1": "Durata su misura, in sede o da remoto",
       "method.01.b2": "Esempi del tuo settore",
       "method.01.b3": "Coinvolgiamo leadership e staff",
+      "method.01.link": "Scopri i workshop",
       "method.02.role": "Consulting",
       "method.02.title": "Audit & Roadmap",
       "method.02.desc": "Mappiamo i tuoi processi, individuiamo i colli di bottiglia e ti consegniamo un report con priorità chiare: cosa, perché, con quale beneficio misurabile.",
@@ -1405,9 +1414,10 @@
       "method.01.role": "Education",
       "method.01.title": "On-site workshops",
       "method.01.desc": "We work with your team to remove fear and mystery. We show concrete cases from your industry, before touching a single process.",
-      "method.01.b1": "Half-day, on site",
+      "method.01.b1": "Tailored length, on site or remote",
       "method.01.b2": "Examples from your sector",
       "method.01.b3": "Leadership and staff together",
+      "method.01.link": "Discover the workshops",
       "method.02.role": "Consulting",
       "method.02.title": "Audit & Roadmap",
       "method.02.desc": "We map your processes, identify the bottlenecks, and deliver a report with clear priorities: what, why, with what measurable benefit.",
