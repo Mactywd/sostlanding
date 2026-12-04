@@ -22,6 +22,49 @@
   <meta property="og:image:alt" content="Atelier, esperienza olfattiva con l'AI per profumerie."/>
   <meta name="twitter:card" content="summary_large_image"/>
 
+  <!-- Dati strutturati (schema.org). Niente offers, prezzi, rating o recensioni:
+       vedi «SEO» in CLAUDE.md. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://goldenhourai.it/atelier/#software",
+        "name": "Atelier",
+        "description": "Atelier, l'esperienza con l'AI per profumerie: dal racconto del cliente a un profilo olfattivo personalizzato e all'ordine, in circa cinque minuti.",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "url": "https://goldenhourai.it/atelier/",
+        "inLanguage": "it",
+        "provider": {
+          "@type": "Organization",
+          "@id": "https://goldenhourai.it/#organization",
+          "name": "Golden Hour AI",
+          "url": "https://goldenhourai.it/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Golden Hour AI",
+            "item": "https://goldenhourai.it/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Atelier",
+            "item": "https://goldenhourai.it/atelier/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
   <link rel="icon" href="/assets/favicon.png" type="image/png"/>
 
   <link rel="preload" href="/assets/fonts.css?v=6d4bf372" as="style"/>

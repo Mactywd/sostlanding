@@ -22,6 +22,49 @@
   <meta property="og:image:alt" content="Aurora, gestionale per le scuole: sostituzioni, classi prime e orario."/>
   <meta name="twitter:card" content="summary_large_image"/>
 
+  <!-- Dati strutturati (schema.org). Niente offers, prezzi, rating o recensioni:
+       vedi «SEO» in CLAUDE.md. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://goldenhourai.it/aurora/#software",
+        "name": "Aurora",
+        "description": "Aurora è il gestionale per le scuole: genera le sostituzioni dei docenti, forma le classi prime e calcola l'orario scolastico con le regole dell'istituto.",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web",
+        "url": "https://goldenhourai.it/aurora/",
+        "inLanguage": "it",
+        "provider": {
+          "@type": "Organization",
+          "@id": "https://goldenhourai.it/#organization",
+          "name": "Golden Hour AI",
+          "url": "https://goldenhourai.it/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Golden Hour AI",
+            "item": "https://goldenhourai.it/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Aurora",
+            "item": "https://goldenhourai.it/aurora/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
   <link rel="icon" href="/assets/favicon.png" type="image/png"/>
 
   <link rel="preload" href="/assets/fonts.css?v=6d4bf372" as="style"/>
