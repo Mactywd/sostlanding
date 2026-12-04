@@ -11,7 +11,7 @@ Single nginx container serving the main landing and the product pages under the 
 - **Workshop:** `https://goldenhourai.it/workshop/` → i workshop sull'AI in azienda (passo 01 del Metodo), formato su misura
 - **Atelier:** `https://goldenhourai.it/atelier/` → product landing luxury & retail
 - **Luce:** `https://goldenhourai.it/luce/` → landing di Luce, l'assistente AI in Slack (video, questionario e prenotazione), con le proprie pagine legali sotto `/luce/privacy/` e `/luce/termini/`
-- **Luce, annunci:** `https://goldenhourai.it/luce-landing/` → la pagina a cui portano gli annunci dal 2026-10-26, disegnata da Simone: un modulo «Prenota una demo» (la stessa promessa dell'annuncio) per il programma pilota. Dal 2026-10-31 il modulo va a passi, una domanda per volta (persone, brand, Slack, sito, nome, email), con la barra di avanzamento; le risposte restano in `sessionStorage` finché la scheda è aperta, così ricaricando si riparte dalla prima domanda senza risposta. Le richieste vanno a uno script Google Apps Script (`scripts/luce-landing-candidature.gs`) che aggiunge una riga al foglio condiviso, avvisa noi e manda una conferma a chi ha scritto. Il campo trappola per i bot non deve avere un nome che ricordi un dato personale: si chiamava `indirizzo`, l'autocompletamento di Chrome lo riempiva e lo script scartava in silenzio le richieste vere. La privacy del modulo è la sezione `#candidature` di `/privacy/` (la privacy del sito), non `/luce/privacy/`, che riguarda il prodotto
+- **Luce, annunci:** `https://goldenhourai.it/luce-landing/` → la pagina a cui portano gli annunci dal 2026-10-26, disegnata da Simone: un modulo «Prenota una demo» (la stessa promessa dell'annuncio) per il programma pilota. Dal 2026-10-31 il modulo va a passi, una domanda per volta (persone, brand, Slack, sito, nome, email), con la barra di avanzamento; le risposte restano in `sessionStorage` finché la scheda è aperta, così ricaricando si riparte dalla prima domanda senza risposta. Le richieste vanno a uno script Google Apps Script (`scripts/luce-landing-candidature.gs`) che aggiunge una riga al foglio condiviso, avvisa noi e manda una conferma a chi ha scritto. Il campo trappola per i bot non deve avere un nome che ricordi un dato personale: si chiamava `indirizzo`, l'autocompletamento di Chrome lo riempiva e lo script scartava in silenzio le richieste vere. La privacy del modulo è la sezione `#candidature` di `/privacy/` (la privacy del sito), non `/luce/privacy/`, che riguarda il prodotto. È `noindex, follow` e non sta in sitemap (vedi «SEO»)
 
 Il vecchio path `/sostituzioni` (nome del prodotto prima del rebrand) è servito da un 301 permanente verso `/aurora/`. Non rimuoverlo: esistono link esterni e risultati di ricerca che lo puntano.
 
@@ -30,6 +30,7 @@ html/
     logo.png              # GoldenHour logo (square)
     logo_tagline.png      # Logo with tagline
     config.js             # Configurazione centralizzata (email, URL, link social)
+    og/                   # Immagini Open Graph 1200x630, una per pagina (generate da scripts/make-og.sh)
   aurora/
     index.html            # Aurora product landing
     styles.css            # Aurora stylesheet
@@ -62,6 +63,7 @@ template.html             # Scheletro per nuove sotto-landing. Fuori da html/: n
 scripts/rotate-logs.sh    # Rotazione log a 30 giorni, da cron sull'host
 scripts/fetch-fonts.py    # Genera assets/fonts.css (vedi «Terze parti»: non rieseguirlo dentro html/assets)
 scripts/luce-landing-candidature.gs  # Copia versionata dello script Apps Script delle candidature (gira su Google, non qui)
+scripts/make-og.sh        # Rigenera html/assets/og/*.jpg da scripts/og/template.html (chromium headless + ffmpeg)
 logs/                     # Log di nginx sul server (gitignored, creata dal bind mount)
 ```
 
@@ -154,6 +156,8 @@ ssh gn1 'docker exec goldenhourai nginx -t && docker exec goldenhourai nginx -s 
 ssh gn1 'cd /home/gh/sites/ghlanding && docker compose up -d --force-recreate'
 ```
 
+`docker-compose.yml` contiene anche le etichette di Traefik, compreso il router `goldenhourai-www` (redirect `www` → dominio principale, vedi «SEO»): anche cambiando solo quel file serve il passo 3-bis, perché `up -d` senza `--force-recreate` non rilegge le etichette di un container che risulta «Running».
+
 Il VPS deve avere la rete Docker `web` gia' esistente e un Traefik attivo con certresolver `letsencrypt`.
 
 ### Due trappole, entrambe gia' costate un deploy rotto
@@ -190,6 +194,38 @@ Fino al 2026-12 era un concierge per l'hospitality; ora è l'**assistente client
 - Il primo cliente (il progetto `~/coding/ais/goldenhour/13protein`) **non si nomina**: niente nome, logo, link, settore riconoscibile o contenuti suoi. Gli specchietti usano un'azienda di fantasia.
 - Le capacità descritte vengono da quel progetto, in forma generica: bolla da aggiungere al sito (plugin WordPress), risposte da FAQ approvate e pagine del sito, divieti, domande di qualificazione, priorità, referenti per paese o lingua, pannello con valutazioni e resoconto.
 - **Il nome cambierà**: è una voce di `next-steps.md` in attesa del nome definitivo (scheda, footer, pagina, `config.js` e un 301 da `/cezanne/`).
+
+## SEO
+
+Aggiunta il 2026-12-04 (piano `docs/plans/2026-12-04-seo.md`). Il sito è **solo in italiano** per i motori di ricerca: il toggle IT/EN della main landing cambia il testo nel browser, ma niente pagine `/en/` e niente `hreflang`.
+
+### Cosa deve avere ogni pagina indicizzabile
+
+Una pagina nuova non è finita finché non ha tutto questo (il blocco pronto sta in `template.html`):
+
+- `<title>` (al massimo ~60 caratteri) e `<meta name="description">` (120-155), **unici** fra le pagine, scritti per la ricerca della categoria del prodotto e con le stesse regole editoriali del testo: frasi vere, niente elenchi di parole chiave, niente superlativi, niente em dash. L'`h1` resta il nome del prodotto: la categoria va nel title, nella description e nell'hero.
+- `<meta name="robots" content="index, follow">` e `<link rel="canonical">` assoluto, con lo slash finale, **uguale** alla `<loc>` della sitemap.
+- Open Graph (`og:type`, `og:locale` `it_IT`, `og:site_name` «Golden Hour AI», `og:title`, `og:description`, `og:url` uguale al canonical, `og:image` con larghezza, altezza e alt) e `twitter:card` `summary_large_image`.
+- Un blocco JSON-LD nell'`<head>`: `Organization` e `WebSite` sulla main, `SoftwareApplication` sulle pagine prodotto, `Service` su `/workshop/`, `BreadcrumbList` sulle sotto-pagine. Gli `@id` sono stabili (`https://goldenhourai.it/#organization`). **Niente `offers`, prezzi, `aggregateRating` o `review`**: sono numeri e testimonianze, e le regole del sito li vietano finché non sono veri. L'indirizzo è solo comune, provincia e paese (Castelnuovo Berardenga, SI, IT): il titolare è una persona fisica, la via non va amplificata.
+- La voce in `html/sitemap.xml`.
+- Immagini con `width`, `height` e un `alt` che descrive; `loading="lazy"` sotto la prima schermata. Un solo `h1` e nessun salto di livello (i titoli delle colonne del footer sono `h3` con l'aspetto di etichette).
+
+Le pagine degli annunci (`/luce-landing/`) sono `noindex, follow` e restano fuori dalla sitemap: sono campagne a tempo e farebbero concorrenza alla pagina del prodotto.
+
+### Immagini Open Graph
+
+`./scripts/make-og.sh` rigenera `html/assets/og/<pagina>.jpg` da `scripts/og/template.html`: logo, occhiello, nome del prodotto in Playfair Display e una riga, con la palette della pagina (oro per la main, verde per le sotto-landing, i colori del video per Luce). I testi stanno nella tabella in fondo allo script; i font sono quelli self-hosted, caricati con un percorso relativo. Usa chromium (snap) e ffmpeg; lo screenshot passa da `scripts/og/.render/`, non da `/tmp`, che chromium snap non vede.
+
+nginx serve i media come `immutable`: **se un'immagine cambia, cambia anche il nome del file** (es. `aurora-2.jpg`) e l'`og:image` della pagina.
+
+### Redirect
+
+- **`index.html`**: `/index.html`, `/aurora/index.html?x=1` e simili rispondono 301 verso la cartella, con la query string. La regola è un `if ($request_uri ~ …)` a livello di `server`, prima dei `location`. **Non** trasformarla in un `location ~ index\.html$`: la direttiva `index` fa un redirect *interno* a `/x/index.html`, e quel `location` rimanderebbe all'infinito. `$request_uri` resta l'URL chiesto dal browser.
+- **`www`**: il router Traefik `goldenhourai-www` in `docker-compose.yml` risponde 301 da `www.goldenhourai.it/…` a `goldenhourai.it/…`. **Serve il record DNS `www` su Cloudflare prima del deploy**: senza, Let's Encrypt non emette il certificato per `www`.
+
+### Da fare a mano (fuori dal repo)
+
+Search Console e Bing Webmaster Tools (verifica del dominio, invio della sitemap), Rich Results Test dopo ogni modifica ai dati strutturati, scheda Google Business. Nessun analytics: violerebbe la regola delle zero terze parti al caricamento.
 
 ## Email
 

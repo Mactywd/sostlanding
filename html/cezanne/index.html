@@ -3,15 +3,76 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Cezànne · GoldenHour AI</title>
-  <meta name="description" content="Cezànne è l'assistente che risponde alle domande dei visitatori sul sito di un'azienda, usando solo i contenuti che l'azienda approva, e raccoglie le richieste di contatto con un riepilogo per il team."/>
+  <title>Cezànne · Assistente AI per il sito aziendale</title>
+  <meta name="description" content="Cezànne è l'assistente AI per il sito aziendale: risponde ai clienti solo con i contenuti approvati e qualifica le richieste con un riepilogo per il team."/>
+  <meta name="robots" content="index, follow"/>
+  <link rel="canonical" href="https://goldenhourai.it/cezanne/"/>
+
+  <!-- Open Graph: l'anteprima quando il link si condivide in chat o sui social.
+       Gli URL devono essere assoluti. Le immagini le genera scripts/make-og.sh. -->
+  <meta property="og:type" content="website"/>
+  <meta property="og:locale" content="it_IT"/>
+  <meta property="og:site_name" content="Golden Hour AI"/>
+  <meta property="og:title" content="Cezànne · L'assistente AI per il sito aziendale"/>
+  <meta property="og:description" content="Cezànne è l'assistente AI per il sito aziendale: risponde ai clienti solo con i contenuti approvati e qualifica le richieste con un riepilogo per il team."/>
+  <meta property="og:url" content="https://goldenhourai.it/cezanne/"/>
+  <meta property="og:image" content="https://goldenhourai.it/assets/og/cezanne.jpg"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:image:alt" content="Cezànne, l'assistente AI che risponde ai visitatori del sito aziendale."/>
+  <meta name="twitter:card" content="summary_large_image"/>
+
+  <!-- Dati strutturati (schema.org). Niente offers, prezzi, rating o recensioni:
+       vedi «SEO» in CLAUDE.md. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://goldenhourai.it/cezanne/#software",
+        "name": "Cezànne",
+        "description": "Cezànne è l'assistente AI per il sito aziendale: risponde ai clienti solo con i contenuti approvati e qualifica le richieste con un riepilogo per il team.",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "url": "https://goldenhourai.it/cezanne/",
+        "inLanguage": "it",
+        "provider": {
+          "@type": "Organization",
+          "@id": "https://goldenhourai.it/#organization",
+          "name": "Golden Hour AI",
+          "url": "https://goldenhourai.it/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Golden Hour AI",
+            "item": "https://goldenhourai.it/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Cezànne",
+            "item": "https://goldenhourai.it/cezanne/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 
   <link rel="icon" href="/assets/favicon.png" type="image/png"/>
 
   <link rel="preload" href="/assets/fonts.css?v=6d4bf372" as="style"/>
   <link href="/assets/fonts.css?v=6d4bf372" rel="stylesheet"/>
+  <link rel="preload" href="/assets/fonts/playfair-display-normal-latin.woff2" as="font" type="font/woff2" crossorigin/>
+  <link rel="preload" href="/assets/fonts/inter-tight-normal-latin.woff2" as="font" type="font/woff2" crossorigin/>
 
-  <link rel="stylesheet" href="../shared.css?v=8922ee96"/>
+  <link rel="stylesheet" href="../shared.css?v=bb3128e3"/>
   <link rel="stylesheet" href="styles.css?v=2280da45"/>
 </head>
 <body>
@@ -45,7 +106,7 @@
     <div class="container hero-grid">
 
       <div class="hero-logo">
-        <img src="assets/logo_with_tagline.png" alt="GoldenHour AI"/>
+        <img src="assets/logo_with_tagline.png" width="120" height="120" alt="Golden Hour AI, logo con il payoff"/>
       </div>
 
       <span class="eyebrow">Assistente clienti</span>
@@ -262,7 +323,7 @@
 
         <div class="foot-brand-col">
           <div class="foot-brand">
-            <img src="assets/goldenhour-symbol.png" alt=""/>
+            <img src="assets/goldenhour-symbol.png" width="26" height="26" loading="lazy" alt=""/>
             <span>Golden Hour AI</span>
           </div>
           <p class="foot-payoff">Reclaim your time.</p>
@@ -270,11 +331,11 @@
         </div>
 
         <div>
-          <h4>Community</h4>
+          <h3>Community</h3>
           <ul>
             <li><a href="https://sainet.it" data-config="sainet"><span class="foot-sainet"><span class="pip"></span>SAINET · Siena AI Network</span></a></li>
           </ul>
-          <h4>Navigazione</h4>
+          <h3>Navigazione</h3>
           <ul>
             <li><a href="https://goldenhourai.it/#method" data-config="siteRoot" data-config-hash="/#method">Metodo</a></li>
             <li><a href="https://goldenhourai.it/#products" data-config="siteRoot" data-config-hash="/#products">Prodotti</a></li>
@@ -283,7 +344,7 @@
         </div>
 
         <div>
-          <h4>Prodotti</h4>
+          <h3>Prodotti</h3>
           <ul>
             <li><a href="/cezanne/" data-config="cezanne">Cezànne · Assistente clienti</a></li>
             <li><a href="/aurora" data-config="aurora">Aurora · Education</a></li>
@@ -295,7 +356,7 @@
         </div>
 
         <div>
-          <h4>Contatti</h4>
+          <h3>Contatti</h3>
           <ul>
             <li>Sede legale<br/><span>Siena, Toscana, Italia</span></li>
             <li><a href="mailto:info@goldenhourai.it" data-config="emailMain">info@goldenhourai.it</a></li>

@@ -3,10 +3,67 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Golden Hour AI · Riprenditi il tuo tempo</title>
+<title>Golden Hour AI · Consulenza e workshop AI per PMI a Siena</title>
+<meta name="description" content="Golden Hour AI porta l'intelligenza artificiale nelle PMI di Siena e della Toscana: workshop in azienda, audit dei processi e sviluppo su misura." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://goldenhourai.it/" />
+
+<!-- Open Graph: l'anteprima quando il link si condivide in chat o sui social.
+     Gli URL devono essere assoluti. Le immagini le genera scripts/make-og.sh. -->
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="it_IT" />
+<meta property="og:site_name" content="Golden Hour AI" />
+<meta property="og:title" content="Golden Hour AI · AI per le PMI, a Siena" />
+<meta property="og:description" content="Golden Hour AI porta l'intelligenza artificiale nelle PMI di Siena e della Toscana: workshop in azienda, audit dei processi e sviluppo su misura." />
+<meta property="og:url" content="https://goldenhourai.it/" />
+<meta property="og:image" content="https://goldenhourai.it/assets/og/home.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Golden Hour AI, intelligenza artificiale per le PMI. Siena, Toscana." />
+<meta name="twitter:card" content="summary_large_image" />
+<!-- Dati strutturati (schema.org). Niente offers, prezzi, rating o recensioni:
+     vedi «SEO» in CLAUDE.md. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://goldenhourai.it/#organization",
+      "name": "Golden Hour AI",
+      "url": "https://goldenhourai.it/",
+      "logo": "https://goldenhourai.it/assets/logo.png",
+      "email": "info@goldenhourai.it",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Castelnuovo Berardenga",
+        "addressRegion": "SI",
+        "addressCountry": "IT"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "Italia"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://goldenhourai.it/#website",
+      "url": "https://goldenhourai.it/",
+      "name": "Golden Hour AI",
+      "inLanguage": "it",
+      "publisher": {
+        "@id": "https://goldenhourai.it/#organization"
+      }
+    }
+  ]
+}
+</script>
+
 <link rel="icon" href="/assets/favicon.png" type="image/png" />
 <link rel="preload" href="/assets/fonts.css?v=6d4bf372" as="style" />
 <link href="/assets/fonts.css?v=6d4bf372" rel="stylesheet" />
+<link rel="preload" href="/assets/fonts/playfair-display-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/inter-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
 <style>
   :root {
     /* Palette */
@@ -744,7 +801,8 @@
   .foot-brand .n { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--ink); }
   .foot-payoff { font-family: 'Playfair Display', serif; font-style: italic; font-size: 16px; color: var(--gold-deep); margin-bottom: 14px; }
   .foot-desc { font-size: 14px; line-height: 1.6; max-width: 320px; color: var(--ink-2); }
-  footer h4 { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink); margin: 0 0 16px; font-weight: 500; }
+  /* h3 (dopo l'h2 dei contatti) con l'aspetto di un'etichetta */
+  footer h3 { font-family: inherit; line-height: inherit; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink); margin: 0 0 16px; font-weight: 500; }
   footer ul { list-style: none; padding: 0; margin: 0 0 20px; }
   footer li { margin-bottom: 9px; font-size: 14px; color: var(--ink-2); }
   footer li a { color: var(--ink-2); }
@@ -861,7 +919,7 @@
   <div class="wrap hero-grid">
     <div class="hero-text">
       <div class="hero-logo">
-        <img src="assets/logo_tagline.png" alt="GoldenHour AI"/>
+        <img src="assets/logo_tagline.png" width="200" height="200" alt="Golden Hour AI, logo con il payoff"/>
       </div>
       <span class="hero-eyebrow" id="heroEyebrow" data-i18n-html="hero.eyebrow"><span class="dot"></span>AI per le PMI · Siena, Toscana</span>
       <h1 class="hero-title" id="heroTitle" data-i18n-html="hero.title">
@@ -1215,18 +1273,18 @@
     <div class="foot-grid">
       <div>
         <div class="foot-brand">
-          <img src="assets/logo.png" alt="" />
+          <img src="assets/logo.png" width="36" height="36" loading="lazy" alt="" />
           <span class="n">Golden Hour AI</span>
         </div>
         <div class="foot-payoff" data-i18n="foot.payoff">Reclaim your time.</div>
         <p class="foot-desc" data-i18n="foot.desc">Portiamo l'AI dentro le PMI. Educhiamo, mappiamo, costruiamo un passo alla volta, al fianco di chi guida l'azienda.</p>
       </div>
       <div>
-        <h4 data-i18n="foot.community">Community</h4>
+        <h3 data-i18n="foot.community">Community</h3>
         <ul>
           <li><a href="#" data-config="sainet"><span class="foot-sainet"><span class="pip"></span>SAINET · Siena AI Network</span></a></li>
         </ul>
-        <h4 data-i18n="foot.nav" style="margin-top:24px">Navigazione</h4>
+        <h3 data-i18n="foot.nav" style="margin-top:24px">Navigazione</h3>
         <ul>
           <li><a href="#method" data-i18n="nav.method">Metodo</a></li>
           <li><a href="#products" data-i18n="nav.products">Prodotti</a></li>
@@ -1234,7 +1292,7 @@
         </ul>
       </div>
       <div>
-        <h4 data-i18n="foot.products">Prodotti</h4>
+        <h3 data-i18n="foot.products">Prodotti</h3>
         <ul>
           <li><a href="/cezanne/" data-i18n="foot.cezanne" data-config="cezanne">Cezànne · Assistente clienti</a></li>
           <li><a href="/aurora" data-i18n="foot.aurora" data-config="aurora">Aurora · Education</a></li>
@@ -1245,7 +1303,7 @@
         </ul>
       </div>
       <div>
-        <h4 data-i18n="foot.contacts">Contatti</h4>
+        <h3 data-i18n="foot.contacts">Contatti</h3>
         <ul>
           <li><span data-i18n="foot.legal">Sede legale</span><br/><span data-i18n="foot.legal.addr">Siena, Toscana, Italia</span></li>
           <li><a href="mailto:info@goldenhourai.it" data-config="emailMain">info@goldenhourai.it</a></li>

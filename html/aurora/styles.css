@@ -284,6 +284,8 @@
 @media (max-width: 600px) {
   .board { grid-template-columns: 1fr; }
   .pv { padding: 16px; }
+  .tt { min-width: 0; font-size: 11px; }
+  .tt th, .tt td { padding: 4px; }
 }
 
 /* ---------- Contact ---------- */

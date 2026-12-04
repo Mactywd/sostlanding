@@ -3,27 +3,77 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Luce · l'assistente AI in Slack per le PMI · GoldenHour AI</title>
-  <meta name="description" content="Luce è un assistente AI che lavora dentro Slack, per le piccole e medie imprese. Risponde nei canali, prepara report e file, conosce l'azienda dalla knowledge base su Notion e usa le vostre app con i permessi che decidete voi."/>
+  <title>Luce · Assistente AI in Slack per le PMI</title>
+  <meta name="description" content="Luce è l'assistente AI che lavora in Slack per le PMI: risponde nei canali, prepara report e file, usa le app collegate con i permessi dell'azienda."/>
   <meta name="robots" content="index, follow"/>
+  <link rel="canonical" href="https://goldenhourai.it/luce/"/>
 
   <!-- Open Graph: l'anteprima quando il link si condivide in chat o sui social.
-       Gli URL devono essere assoluti. -->
+       Gli URL devono essere assoluti. Le immagini le genera scripts/make-og.sh. -->
   <meta property="og:type" content="website"/>
   <meta property="og:locale" content="it_IT"/>
-  <meta property="og:site_name" content="GoldenHour AI"/>
-  <meta property="og:title" content="Luce · l'assistente AI in Slack per le PMI"/>
-  <meta property="og:description" content="Un assistente AI che lavora dentro Slack: risponde nei canali, prepara report e file, conosce l'azienda dalla knowledge base su Notion e usa le vostre app con i permessi che decidete voi."/>
+  <meta property="og:site_name" content="Golden Hour AI"/>
+  <meta property="og:title" content="Luce · L'assistente AI in Slack per le PMI"/>
+  <meta property="og:description" content="Luce è l'assistente AI che lavora in Slack per le PMI: risponde nei canali, prepara report e file, usa le app collegate con i permessi dell'azienda."/>
   <meta property="og:url" content="https://goldenhourai.it/luce/"/>
-  <meta property="og:image" content="https://goldenhourai.it/luce/assets/logo_with_tagline.png"/>
+  <meta property="og:image" content="https://goldenhourai.it/assets/og/luce.jpg"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:image:alt" content="Luce, l'assistente AI che lavora dentro Slack."/>
+  <meta name="twitter:card" content="summary_large_image"/>
+
+  <!-- Dati strutturati (schema.org). Niente offers, prezzi, rating o recensioni:
+       vedi «SEO» in CLAUDE.md. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://goldenhourai.it/luce/#software",
+        "name": "Luce",
+        "description": "Luce è l'assistente AI che lavora in Slack per le PMI: risponde nei canali, prepara report e file, usa le app collegate con i permessi dell'azienda.",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "url": "https://goldenhourai.it/luce/",
+        "inLanguage": "it",
+        "provider": {
+          "@type": "Organization",
+          "@id": "https://goldenhourai.it/#organization",
+          "name": "Golden Hour AI",
+          "url": "https://goldenhourai.it/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Golden Hour AI",
+            "item": "https://goldenhourai.it/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Luce",
+            "item": "https://goldenhourai.it/luce/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 
   <link rel="icon" href="/assets/favicon.png" type="image/png"/>
 
   <link rel="preload" href="/assets/fonts.css?v=6d4bf372" as="style"/>
   <link href="/assets/fonts.css?v=6d4bf372" rel="stylesheet"/>
+  <link rel="preload" href="/assets/fonts/playfair-display-normal-latin.woff2" as="font" type="font/woff2" crossorigin/>
+  <link rel="preload" href="/assets/fonts/inter-tight-normal-latin.woff2" as="font" type="font/woff2" crossorigin/>
 
   <!-- Design system condiviso (dal parent della cartella del prodotto) -->
-  <link rel="stylesheet" href="../shared.css?v=8922ee96"/>
+  <link rel="stylesheet" href="../shared.css?v=bb3128e3"/>
   <!-- Stili specifici della pagina -->
   <link rel="stylesheet" href="styles.css?v=1e4ed750"/>
 </head>
@@ -364,7 +414,7 @@
 
         <div class="foot-brand-col">
           <div class="foot-brand">
-            <img src="assets/goldenhour-symbol.png" alt=""/>
+            <img src="assets/goldenhour-symbol.png" width="26" height="26" loading="lazy" alt=""/>
             <span>Golden Hour AI</span>
           </div>
           <p class="foot-payoff">Reclaim your time.</p>
@@ -372,11 +422,11 @@
         </div>
 
         <div>
-          <h4>Community</h4>
+          <h3>Community</h3>
           <ul>
             <li><a href="https://sainet.it" data-config="sainet"><span class="foot-sainet"><span class="pip"></span>SAINET · Siena AI Network</span></a></li>
           </ul>
-          <h4>Navigazione</h4>
+          <h3>Navigazione</h3>
           <ul>
             <li><a href="https://goldenhourai.it/#method" data-config="siteRoot" data-config-hash="/#method">Metodo</a></li>
             <li><a href="https://goldenhourai.it/#products" data-config="siteRoot" data-config-hash="/#products">Prodotti</a></li>
@@ -385,7 +435,7 @@
         </div>
 
         <div>
-          <h4>Prodotti</h4>
+          <h3>Prodotti</h3>
           <ul>
             <li><a href="/cezanne/" data-config="cezanne">Cezànne · Assistente clienti</a></li>
             <li><a href="/aurora" data-config="aurora">Aurora · Education</a></li>
@@ -397,7 +447,7 @@
         </div>
 
         <div>
-          <h4>Contatti</h4>
+          <h3>Contatti</h3>
           <ul>
             <li>Sede legale<br/><span>Siena, Toscana, Italia</span></li>
             <li><a href="mailto:info@goldenhourai.it" data-config="emailMain">info@goldenhourai.it</a></li>
