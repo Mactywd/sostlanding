@@ -1,9 +1,8 @@
 # Next steps
 
-_Ultimo aggiornamento: 2026-12-04 (fase giorno: pronti i piani «tutti i prodotti» e «SEO», aggiunte le cose SEO da fare a mano)_
+_Ultimo aggiornamento: 2026-12-04 (fase notte: in corso «tutti i prodotti»)_
 
 ## Pronti per la notte
-- [pronto] P3 · Aggiornare il sito con tutti i prodotti GoldenHour: Cezànne assistente clienti, Aurora con Classi Prime e Orario, Didattica AI, pagina Workshop, via i numeri non veri → docs/plans/2026-12-04-prodotti-sito.md (merge e push autorizzati, deploy no)
 - [pronto] P3 · SEO del sito: title, description, canonical, Open Graph, dati strutturati, redirect da www e da index.html, luce-landing noindex → docs/plans/2026-12-04-seo.md (dopo il piano «tutti i prodotti»; merge e push autorizzati, deploy no)
 
 ## Da approfondire (giorno)
@@ -18,5 +17,6 @@ _Ultimo aggiornamento: 2026-12-04 (fase giorno: pronti i piani «tutti i prodott
 - Scheda Google Business per le ricerche locali (Siena), con nome, zona e contatti uguali a quelli del sito
 
 ## In corso
+- [in corso] P3 · Aggiornare il sito con tutti i prodotti GoldenHour → docs/plans/2026-12-04-prodotti-sito.md · branch night/prodotti-sito
 
 ## Fatti (recenti)
