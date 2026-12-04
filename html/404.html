@@ -77,7 +77,7 @@
     (function () {
       const cfg = window.SITE_CONFIG;
       if (cfg) {
-        const links = { aurora: 'urlAurora', atelier: 'urlAtelier', luce: 'urlLuce' };
+        const links = { aurora: 'urlAurora', atelier: 'urlAtelier', luce: 'urlLuce', cezanne: 'urlCezanne', didattica: 'urlDidattica' };
         Object.keys(links).forEach(name => {
           const url = cfg[links[name]];
           if (!url || url === '#') return;

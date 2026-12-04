@@ -1236,15 +1236,12 @@
       <div>
         <h4 data-i18n="foot.products">Prodotti</h4>
         <ul>
-          <li><a href="#products">Cezànne · Hospitality</a></li>
+          <li><a href="/cezanne/" data-i18n="foot.cezanne" data-config="cezanne">Cezànne · Assistente clienti</a></li>
           <li><a href="/aurora" data-i18n="foot.aurora" data-config="aurora">Aurora · Education</a></li>
+          <li><a href="/didattica/" data-i18n="foot.didattica" data-config="didattica">Didattica AI · Education</a></li>
           <li><a href="/atelier" data-i18n="foot.atelier" data-config="atelier">Atelier · Luxury &amp; Retail</a></li>
           <li><a href="/luce/" data-i18n="foot.luce" data-config="luce">Luce</a></li>
-          <!-- Workshop non e' ancora una pagina. Testo semplice invece di un link:
-               /workshop oggi verrebbe servito dal catch-all di nginx, cioe' mostrerebbe
-               la homepage con status 200. Quando la pagina esiste, rimettere
-               <a href="/workshop" data-config="workshops"> qui e nelle altre pagine. -->
-          <li><span data-i18n="foot.workshops">Workshop</span></li>
+          <li><a href="/workshop/" data-i18n="foot.workshops" data-config="workshops">Workshop</a></li>
         </ul>
       </div>
       <div>
@@ -1362,6 +1359,8 @@
       "products.p4.lede": "Un assistente AI che lavora dentro Slack, per le piccole e medie imprese. Risponde nei canali, prepara report e file, conosce l'azienda dalla sua knowledge base e usa le app collegate solo con i permessi che l'azienda decide, azione per azione.",
       "products.p4.cta": "Scopri Luce",
 
+      "foot.cezanne": "Cezànne · Assistente clienti",
+      "foot.didattica": "Didattica AI · Education",
       "foot.atelier": "Atelier · Luxury & Retail",
       "foot.luce": "Luce",
 
@@ -1461,6 +1460,8 @@
       "products.p4.lede": "An AI assistant that works inside Slack, for small and medium-sized businesses. It answers in channels, prepares reports and files, knows the company through its knowledge base and uses the connected apps only with the permissions the company sets, action by action.",
       "products.p4.cta": "Discover Luce",
 
+      "foot.cezanne": "Cezànne · Customer assistant",
+      "foot.didattica": "Didattica AI · Education",
       "foot.atelier": "Atelier · Luxury & Retail",
       "foot.luce": "Luce",
 
@@ -1558,7 +1559,7 @@
     const cfg = window.SITE_CONFIG;
     if (!cfg) return;
     // Link: data-config="<nome>" -> chiave URL in SITE_CONFIG.
-    const links = { sainet: 'sainetUrl', workshops: 'workshopsUrl', aurora: 'urlAurora', atelier: 'urlAtelier', privacy: 'urlPrivacy', luce: 'urlLuce', lucePrivacy: 'urlLucePrivacy', luceTermini: 'urlLuceTermini' };
+    const links = { sainet: 'sainetUrl', workshops: 'workshopsUrl', aurora: 'urlAurora', atelier: 'urlAtelier', privacy: 'urlPrivacy', luce: 'urlLuce', lucePrivacy: 'urlLucePrivacy', luceTermini: 'urlLuceTermini', cezanne: 'urlCezanne', didattica: 'urlDidattica' };
     Object.keys(links).forEach(name => {
       const url = cfg[links[name]];
       // '#' e' il segnaposto di un URL non ancora deciso: meglio lasciare
