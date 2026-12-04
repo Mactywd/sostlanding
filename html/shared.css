@@ -346,7 +346,12 @@ section { padding: 96px 0; }
   margin: 0;
   max-width: 300px;
 }
-.site-footer h4 {
+/* Titoli delle colonne: sono h3 (dopo l'h2 dei contatti) ma hanno l'aspetto
+   delle etichette. font-family e line-height tornano quelli del testo, come
+   quando erano h4 (vedi le regole globali di h1, h2, h3 qui sopra). */
+.site-footer h3 {
+  font-family: inherit;
+  line-height: inherit;
   font-size: 12px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
