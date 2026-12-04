@@ -200,6 +200,14 @@
   .calendly-inline-widget { height: 600px !important; }
 }
 
+/* ---------- Header su telefono ----------
+   Il breadcrumb "GoldenHour AI / <prodotto>" con un nome lungo spinge fuori
+   schermo il pulsante: sotto i 440 px resta solo "GoldenHour AI" (il nome del
+   prodotto e' comunque l'h1 della pagina). */
+@media (max-width: 440px) {
+  .brand .sep, .brand .product { display: none; }
+}
+
 /* ---------- Animazioni ---------- */
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(12px); }

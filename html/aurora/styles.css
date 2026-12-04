@@ -198,9 +198,10 @@
   gap: 56px;
   align-items: start;
 }
+.module-split.reverse { grid-template-columns: 1.05fr 1fr; }
 .module-split.reverse .module-text { order: 2; }
 .module-split.reverse .pv { order: 1; }
-.module-text h2 { margin: 18px 0 14px; text-align: left; }
+.module-text h2 { margin: 18px 0 14px; text-align: left; font-size: clamp(28px, 3vw, 38px); }
 .module-text > p { font-size: 16.5px; line-height: 1.6; margin-bottom: 20px; }
 .points { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
 .points li {
@@ -210,7 +211,7 @@
 }
 .points strong { color: var(--text); font-weight: 600; }
 @media (max-width: 960px) {
-  .module-split { grid-template-columns: 1fr; gap: 36px; }
+  .module-split, .module-split.reverse { grid-template-columns: 1fr; gap: 36px; }
   .module-split.reverse .module-text { order: 1; }
   .module-split.reverse .pv { order: 2; }
 }
@@ -269,7 +270,7 @@
 
 /* Orario della scuola (Modifica Orario) */
 .tt-wrap { overflow-x: auto; }
-.tt { width: 100%; border-collapse: collapse; font-size: 11.5px; min-width: 420px; }
+.tt { width: 100%; border-collapse: collapse; font-size: 11.5px; min-width: 340px; }
 .tt th, .tt td { border: 1px solid var(--border); padding: 5px 6px; text-align: center; vertical-align: middle; }
 .tt thead th { background: var(--bg-alt); font-weight: 600; }
 .tt th small { display: block; font-weight: 400; font-size: 9.5px; color: var(--text-muted); }
