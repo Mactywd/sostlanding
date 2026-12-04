@@ -2,10 +2,13 @@
 
 ## Overview
 
-Single nginx container serving two landing pages under the same domain, managed via Docker Compose + Traefik on a VPS.
+Single nginx container serving the main landing and the product pages under the same domain, managed via Docker Compose + Traefik on a VPS.
 
 - **Main:** `https://goldenhourai.it` → GoldenHour AI corporate landing
-- **Aurora:** `https://goldenhourai.it/aurora/` → product landing for school substitution management
+- **Aurora:** `https://goldenhourai.it/aurora/` → gestionale per le scuole in tre moduli: sostituzioni, classi prime e generatore d'orario (dal 2026-12-04; prima la pagina parlava solo delle sostituzioni)
+- **Cezànne:** `https://goldenhourai.it/cezanne/` → l'assistente clienti: la chat sul sito di un'azienda che risponde dai contenuti approvati e qualifica le richieste (vedi «Cezànne» più sotto)
+- **Didattica AI:** `https://goldenhourai.it/didattica/` → animazioni interattive di matematica per scuole e docenti, con schermate vere dell'app
+- **Workshop:** `https://goldenhourai.it/workshop/` → i workshop sull'AI in azienda (passo 01 del Metodo), formato su misura
 - **Atelier:** `https://goldenhourai.it/atelier/` → product landing luxury & retail
 - **Luce:** `https://goldenhourai.it/luce/` → landing di Luce, l'assistente AI in Slack (video, questionario e prenotazione), con le proprie pagine legali sotto `/luce/privacy/` e `/luce/termini/`
 - **Luce, annunci:** `https://goldenhourai.it/luce-landing/` → la pagina a cui portano gli annunci dal 2026-10-26, disegnata da Simone: un modulo «Prenota una demo» (la stessa promessa dell'annuncio) per il programma pilota. Dal 2026-10-31 il modulo va a passi, una domanda per volta (persone, brand, Slack, sito, nome, email), con la barra di avanzamento; le risposte restano in `sessionStorage` finché la scheda è aperta, così ricaricando si riparte dalla prima domanda senza risposta. Le richieste vanno a uno script Google Apps Script (`scripts/luce-landing-candidature.gs`) che aggiunge una riga al foglio condiviso, avvisa noi e manda una conferma a chi ha scritto. Il campo trappola per i bot non deve avere un nome che ricordi un dato personale: si chiamava `indirizzo`, l'autocompletamento di Chrome lo riempiva e lo script scartava in silenzio le richieste vere. La privacy del modulo è la sezione `#candidature` di `/privacy/` (la privacy del sito), non `/luce/privacy/`, che riguarda il prodotto
@@ -21,7 +24,7 @@ html/
   index.html              # GoldenHour AI main landing (standalone, production-ready)
   404.html                # Pagina di errore, servita da error_page (noindex)
   robots.txt              # Tutto indicizzabile + rimando alla sitemap
-  sitemap.xml             # Sette URL scritti a mano: aggiornare <lastmod> a mano
+  sitemap.xml             # Dieci URL scritti a mano: aggiornare <lastmod> a mano
   shared.css              # Design system condiviso (token, navbar, footer, pulsanti)
   assets/
     logo.png              # GoldenHour logo (square)
@@ -48,8 +51,12 @@ html/
       luce-demo-poster.jpg  # Primo fotogramma, mostrato prima che il video parta
   luce-landing/
     index.html            # Landing degli annunci (di Simone): CSS e JS inline, Archivo + Instrument Serif da /assets/fonts.css
+  cezanne/                # Assistente clienti: index.html, styles.css, assets/ (solo i loghi)
+  didattica/              # Didattica AI: index.html, styles.css
+    assets/               # Loghi + tre schermate JPEG dell'app vera (solido-di-rotazione, superfici-sezioni, gusci-cilindrici)
+  workshop/               # Workshop: index.html, styles.css, assets/ (solo i loghi)
 
-nginx.conf                # Nginx routing: / → main, /aurora/ e /luce/ → prodotti, 301 legacy
+nginx.conf                # Nginx routing: / → main, /aurora/ e /luce/ → prodotti, 301 legacy e da /cezanne, /didattica, /workshop senza slash
 docker-compose.yml        # Traefik labels for goldenhourai.it
 template.html             # Scheletro per nuove sotto-landing. Fuori da html/: non va servito
 scripts/rotate-logs.sh    # Rotazione log a 30 giorni, da cron sull'host
@@ -68,6 +75,7 @@ One `nginx:alpine` container mounts `./html` as webroot. Traefik (external, pre-
 - `/luce` → 301 → `/luce/` (con la query string: gli `utm_*` dell'annuncio non si perdono)
 - `/luce/` → `try_files` against `html/luce/`
 - `/aurora` → 301 → `/aurora/`
+- `/cezanne`, `/didattica`, `/workshop` e `/luce-landing` → 301 verso la versione con lo slash, con la query string; le pagine le serve `location /`
 - `/aurora/` → `try_files` against `html/aurora/`
 - `/atelier/` → `try_files` against `html/atelier/`
 - `/` → `try_files` against `html/`
@@ -85,7 +93,7 @@ Il video di Luce (`html/luce/assets/luce-demo.mp4`) passa dal `location` dei med
 - CSS e JS inline nel file (non carica `shared.css`)
 - **Source of truth:** `html/index.html` (i file `Golden Hour Landing/` sono stati rimossi)
 
-### Sotto-landing (`html/aurora/`, `html/atelier/`, `html/luce/`)
+### Sotto-landing (`html/aurora/`, `html/atelier/`, `html/luce/`, `html/cezanne/`, `html/didattica/`, `html/workshop/`)
 - Fonts: Inter Tight (body), Source Serif 4 italic (usato con parsimonia, vedi Regole editoriali)
 - Palette: green-based, dark/light theme toggle via `data-theme` attribute
 - Caricano `../shared.css` + il proprio `styles.css`
@@ -97,8 +105,9 @@ Il video di Luce (`html/luce/assets/luce-demo.mp4`) passa dal `location` dei med
 The GoldenHour main landing's education product card (section `#products`) references the same product as the `/aurora` landing. Keep these in sync:
 - Product name: **Aurora** (ex "Sostituzioni")
 - Metrics: **1h+ → 5min** risparmiate ogni mattina / **<10 sec** per generare il piano
-- Quote attribution: **Sergio Valentini, Liceo Scientifico Galileo Galilei, Siena** (placeholder, da sostituire con la citazione reale)
+- Quote attribution: **Sergio Valentini, Liceo Scientifico Galileo Galilei, Siena**: citazione reale e autorizzata (Mattia, 2026-12-04), come le due metriche
 - CTA button links to `/aurora`
+- La scheda e la pagina presentano i **tre moduli** (sostituzioni, classi prime, generatore d'orario) allo stesso livello, tutti disponibili. Gli specchietti di `/aurora/` replicano schermate vere: il tabellone di Classi Prime (`frontend/src/components/ClassiPrime/`) e «Modifica Orario» (`frontend/src/components/Orario/`), cioè l'orario della scuola in cui il generatore pubblica il risultato. Il generatore non ha una schermata propria: non disegnarne una inventata
 - Lo specchietto del prodotto (`.subs-*` in `html/index.html`) replica la schermata "Genera Sostituzioni" dell'app reale (`~/coding/scuola/sostituzioni`, componente `frontend/src/components/Sostituzioni/`). Se cambia la UI dell'app, aggiornare qui.
 
 ### "sostituzioni" come nome comune
@@ -113,7 +122,7 @@ Le pagine devono **illustrare** il prodotto, non convincere. Registro da documen
 - **Niente titoli a due tempi in antitesi** ("Tutto il necessario, / niente di superfluo"). Un `h2` è una frase dichiarativa semplice che dice di cosa parla la sezione.
 - **Niente chiuse a effetto** ("Ha pianto.", "è stata una rivoluzione", "Il ricordo non si perde"). Se una frase esiste per l'enfasi e non per l'informazione, va tolta.
 - **Niente testimonianze inventate.** Le citazioni vanno usate solo se reali e attribuibili; finché non ci sono, la sezione non esiste. Un placeholder dichiarato (come sulla main landing) è accettabile, cinque nomi di fantasia no.
-- **Numeri veri o niente numeri.** Evitare metriche decorative (`∞`, `0 fogli Excel`). È il motivo per cui la scheda di Luce su `html/index.html` non ha `.metric-row` né `.case-quote`: non ci sono ancora numeri misurati né una citazione reale e attribuibile, e una scheda più corta è preferibile a due metriche inventate. Quando ci saranno, si aggiungono.
+- **Numeri veri o niente numeri.** Evitare metriche decorative (`∞`, `0 fogli Excel`). È il motivo per cui le schede di Luce, Cezànne e Didattica AI su `html/index.html` non hanno `.metric-row` né `.case-quote`: non ci sono ancora numeri misurati né una citazione reale e attribuibile, e una scheda più corta è preferibile a due metriche inventate. Quando ci saranno, si aggiungono. Il 2026-12-04 sono state tolte le metriche di Cezànne («3h → 10min», «+15%»), la citazione di Atelier (Note del Chianti) e la metrica «3 formati»: non erano vere. Restano metriche e citazione di Aurora e la metrica Atelier «5 min», che sono reali.
 - Preferire il contenuto verificabile e specifico del prodotto alla persuasione.
 - **Non presentare come fisso ciò che è configurabile.** La generazione delle sostituzioni (Aurora) e il listino/formati (Atelier) si definiscono cliente per cliente: le pagine descrivono *cosa* si configura, mai *quale* sia la configurazione. Niente ordini di priorità dichiarati, niente taglie o prezzi in vetrina.
 
@@ -170,9 +179,17 @@ Cambiare il termine significa cambiarlo in tre posti: lo script, il commento in 
 
 ### Sitemap e verifica OAuth
 
-`html/sitemap.xml` elenca sette URL e ha le `<lastmod>` scritte a mano: vanno aggiornate quando il contenuto di una pagina cambia davvero. Una data ferma e' meglio di una sbagliata, perche' Google smette di fidarsi di `lastmod` se lo trova inattendibile. Gli URL elencati devono rispondere **200, mai 301**: niente varianti senza slash finale.
+`html/sitemap.xml` elenca dieci URL e ha le `<lastmod>` scritte a mano: vanno aggiornate quando il contenuto di una pagina cambia davvero. Una data ferma e' meglio di una sbagliata, perche' Google smette di fidarsi di `lastmod` se lo trova inattendibile. Gli URL elencati devono rispondere **200, mai 301**: niente varianti senza slash finale.
 
 Il §4 di `html/luce/privacy/` contiene la dichiarazione **Limited Use** con il richiamo esplicito alla Google API Services User Data Policy, in italiano e in inglese. Non e' prosa: e' la formula che la verifica OAuth di Google cerca, e senza quella la richiesta viene respinta. Non riscriverla ne' accorciarla.
+
+## Cezànne
+
+Fino al 2026-12 era un concierge per l'hospitality; ora è l'**assistente clienti**: la chat sul sito di un'azienda che risponde solo dai contenuti approvati, fa le domande di qualificazione e manda il riepilogo della richiesta al referente. Etichetta del settore: «Assistente clienti» (EN «Customer assistant»), nella scheda e nel footer.
+
+- Il primo cliente (il progetto `~/coding/ais/goldenhour/13protein`) **non si nomina**: niente nome, logo, link, settore riconoscibile o contenuti suoi. Gli specchietti usano un'azienda di fantasia.
+- Le capacità descritte vengono da quel progetto, in forma generica: bolla da aggiungere al sito (plugin WordPress), risposte da FAQ approvate e pagine del sito, divieti, domande di qualificazione, priorità, referenti per paese o lingua, pannello con valutazioni e resoconto.
+- **Il nome cambierà**: è una voce di `next-steps.md` in attesa del nome definitivo (scheda, footer, pagina, `config.js` e un 301 da `/cezanne/`).
 
 ## Email
 
@@ -184,30 +201,32 @@ Le email vivono in `html/assets/config.js`, non nell'HTML (vedi Rule 4).
 
 Il vecchio indirizzo `sostituzioni@` va tenuto come alias verso `aurora@`: è pubblicato da mesi sul sito e nei contatti già presi.
 
+Cezànne, Didattica AI e Workshop non hanno una casella propria: anche nella sezione contatti in pagina usano `emailMain` (`info@`). Non pubblicare indirizzi che non ricevono posta.
+
 **Dove va quale indirizzo:** nel **footer** di ogni pagina va sempre `emailMain` (`info@`), identico ovunque. Le email di prodotto (`aurora@`, `atelier@`) stanno solo nella **sezione contatti in pagina** della rispettiva sotto-landing, dove sono il canale dedicato a quel prodotto.
 
 ## Footer
 
-Il footer è **identico su tutte le pagine** per contenuto: stesse voci, stessi link, stessa riga in basso. Il markup differisce (la main landing ha CSS e i18n propri, le sotto-landing usano `shared.css`), il contenuto no. Toccando il footer di una pagina, allinea le altre quattro: `html/index.html`, `html/aurora/`, `html/atelier/`, `html/luce/`, `template.html`. Le due pagine legali sotto `/luce/` hanno solo la riga in basso, come `/privacy/`: quelle non contano.
+Il footer è **identico su tutte le pagine** per contenuto: stesse voci, stessi link, stessa riga in basso. Il markup differisce (la main landing ha CSS e i18n propri, le sotto-landing usano `shared.css`), il contenuto no. Toccando il footer di una pagina, allinea tutte le altre: `html/index.html` (markup e stringhe i18n IT/EN), `html/aurora/`, `html/atelier/`, `html/luce/`, `html/cezanne/`, `html/didattica/`, `html/workshop/` e `template.html`. `html/luce-landing/` ha un footer suo, di Simone: non va allineato. Le due pagine legali sotto `/luce/` hanno solo la riga in basso, come `/privacy/`: quelle non contano.
 
-Luce è nella colonna Prodotti come gli altri, senza etichetta: fino al 2026-10-23 la voce era «GoldenHour OS · Piattaforma». Sulla main landing la sua scheda è l'ultima delle quattro, con l'etichetta «Assistente AI».
+Luce è nella colonna Prodotti come gli altri, senza etichetta: fino al 2026-10-23 la voce era «GoldenHour OS · Piattaforma». Sulla main landing le schede sono cinque, in quest'ordine: Cezànne, Aurora, Didattica AI, Atelier, Luce (con l'etichetta «Assistente AI»).
 
 Contenuto canonico, in quest'ordine di colonne:
 1. **Brand**: logo, payoff, descrizione
 2. **Community** (SAINET, link a `sainetUrl`) e sotto **Navigazione** (Metodo, Prodotti, Prenota una call)
-3. **Prodotti**: Cezànne · Hospitality, Aurora · Education, Atelier · Luxury & Retail, Luce, Workshop
+3. **Prodotti**: Cezànne · Assistente clienti, Aurora · Education, Didattica AI · Education, Atelier · Luxury & Retail, Luce, Workshop (tutti link)
 4. **Contatti**: sede legale + `info@goldenhourai.it`
 
-Workshop sta fra i **prodotti**, non in Community: è una futura linea di attività di GoldenHour, non un'iniziativa esterna a cui si partecipa. Oggi è **testo semplice, non un link**, perché `/workshop` non esiste ancora. Il path è già deciso e registrato in `workshopsUrl`: quando la pagina ci sarà, si rimette `<a href="/workshop" data-config="workshops">` nelle quattro pagine.
+Workshop sta fra i **prodotti**, non in Community: è una linea di attività di GoldenHour, non un'iniziativa esterna a cui si partecipa. Dal 2026-12-04 è un link `<a href="/workshop/" data-config="workshops">` verso la sua pagina; ci porta anche il link «Scopri i workshop» nel passo 01 del Metodo sulla main landing.
 
 Fino al 21 settembre 2026 `nginx.conf` aveva `try_files $uri $uri/ /index.html` piu' `error_page 404 /index.html`: **qualsiasi URL inesistente serviva la main landing con status 200**. Ha tenuto nascosto per settimane il fatto che `/gos/` (oggi `/luce/`) non fosse deployato — l'URL rispondeva 200, solo con la pagina sbagliata. Ora i `try_files` finiscono in `=404` e `error_page` serve `html/404.html`, quindi un link rotto si vede. Resta comunque preferibile non pubblicare link verso pagine che non esistono ancora.
 - Riga in basso: `© 2026 Golden Hour AI · Simone Mattera · P.IVA 01556970521` / EN `… · VAT 01556970521`, e un link a `/privacy/`
 
 La riga legale dice solo **Privacy**. Diceva "Privacy · Cookie · Termini" come testo non cliccabile: tre parole che sembravano un footer legale e non portavano da nessuna parte. I Termini non servono (non si vende nulla online, non ci sono account né contenuti utente) e non c'è una cookie policy perché il sito non usa cookie.
 
-**La riga legale e' un obbligo di legge** (art. 7 D.lgs. 70/2003), non una nota di stile: identifica chi fornisce il servizio. Va tenuta allineata in tutte e nove le occorrenze, comprese le due stringhe i18n IT/EN in `html/index.html` e `template.html`. L'indirizzo completo sta nelle informative, non nel footer. Mai un numero segnaposto tipo `IT00000000000`: sarebbe un dato legale falso pubblicato.
+**La riga legale e' un obbligo di legge** (art. 7 D.lgs. 70/2003), non una nota di stile: identifica chi fornisce il servizio. Va tenuta allineata in tutte le occorrenze (dal 2026-12-04 le pagine sono di più: `grep -rn 01556970521 html template.html` le trova tutte), comprese le due stringhe i18n IT/EN in `html/index.html` e `template.html`. L'indirizzo completo sta nelle informative, non nel footer. Mai un numero segnaposto tipo `IT00000000000`: sarebbe un dato legale falso pubblicato.
 
-Il blocco `applyConfig` è **lo stesso identico codice** in tutte le pagine (`index`, `aurora`, `atelier`, `privacy`, `template`, `luce` e le sue due pagine legali; la 404 ne ha una versione ridotta): è generico sulle chiavi, quindi va copiato senza adattarlo. Salta gli URL a `'#'`, che sono segnaposto di link non ancora decisi. Usa `data-config`, mai `id`.
+Il blocco `applyConfig` è **lo stesso identico codice** in tutte le pagine (`index`, `aurora`, `atelier`, `cezanne`, `didattica`, `workshop`, `privacy`, `template`, `luce` e le sue due pagine legali; la 404 ne ha una versione ridotta): è generico sulle chiavi, quindi va copiato senza adattarlo. Salta gli URL a `'#'`, che sono segnaposto di link non ancora decisi. Usa `data-config`, mai `id`.
 
 ## Terze parti: la regola è zero al caricamento
 
@@ -241,7 +260,7 @@ Le tre pagine sono complete e riviste da un legale (21 settembre 2026). I riquad
 
 Eccezione da chiudere: la sezione `#candidature` di `/privacy/` (e i ritocchi a «Cosa raccoglie il sito da solo» e «Dove vanno i dati») è stata aggiunta il 2026-10-26 da una bozza preparata con l'AI da Simone, ed è completa ma **non ancora rivista da un legale**.
 
-Il titolare e' **Simone Mattera**, persona fisica con P.IVA: «Golden Hour AI» e' solo il marchio, non una ditta registrata. Quando nascera' la societa', i dati legali vanno cambiati in nove footer piu' le due informative, e i contratti gia' firmati non passano da soli al nuovo soggetto.
+Il titolare e' **Simone Mattera**, persona fisica con P.IVA: «Golden Hour AI» e' solo il marchio, non una ditta registrata. Quando nascera' la societa', i dati legali vanno cambiati in tutti i footer (stesso `grep`) piu' le due informative, e i contratti gia' firmati non passano da soli al nuovo soggetto.
 
 Le due pagine del prodotto caricano `shared.css`, poi `privacy/styles.css` (gli stili del testo lungo, riusati) e infine `luce/legal.css`, che aggiunge solo liste, tabelle e il riquadro di bozza. Toccando `privacy/styles.css` si toccano anche loro.
 
@@ -263,7 +282,7 @@ Tutte le pagine supportano dark/light tramite attributo `data-theme` su `<html>`
 Tutti i link, email e URL esterni vivono in `html/assets/config.js` (`window.SITE_CONFIG`). Non hardcodare email, URL Calendly, link LinkedIn o path di sotto-landing direttamente nell'HTML. Aggiungere `data-config="<chiave>"` agli elementi e popolarli via `applyConfig()` in ogni pagina.
 
 ### Rule 5 — Nuove sotto-landing
-1. Partire da `template.html`, che sta nella radice del repo e **non** dentro `html/`: e' uno scheletro di sviluppo con segnaposto al posto dei dati legali, quindi non deve essere servito. `html/` contiene solo cio' che e' pubblico.
+1. Partire da `template.html` (o da una delle pagine più recenti, `html/cezanne/` o `html/workshop/`, che hanno già footer e Calendly a due clic), che sta nella radice del repo e **non** dentro `html/`: e' uno scheletro di sviluppo con segnaposto al posto dei dati legali, quindi non deve essere servito. `html/` contiene solo cio' che e' pubblico.
 2. Caricare `shared.css` e `/assets/config.js`.
 3. Usare `--primary: var(--green)` (default in `shared.css`) come accento primario della pagina.
 4. Aggiungere voce corrispondente in `SITE_CONFIG` per URL e email del prodotto.
