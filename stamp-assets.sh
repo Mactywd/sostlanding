@@ -31,7 +31,8 @@ PY
 }
 
 echo "Marcatura asset:"
-for page in html/aurora/index.html html/atelier/index.html; do
+for page in html/aurora/index.html html/atelier/index.html \
+            html/cezanne/index.html html/didattica/index.html html/workshop/index.html; do
   stamp "$page" "../shared.css" "html/shared.css"
   stamp "$page" "styles.css" "$(dirname "$page")/styles.css"
 done
@@ -60,6 +61,7 @@ done
 # I .woff2 non hanno bisogno di versione: il nome cambia solo se cambia il
 # font, e nginx li serve immutabili.
 for page in html/index.html html/aurora/index.html html/atelier/index.html template.html \
+            html/cezanne/index.html html/didattica/index.html html/workshop/index.html \
             html/404.html html/privacy/index.html html/luce/index.html \
             html/luce/privacy/index.html html/luce/termini/index.html \
             html/luce-landing/index.html; do

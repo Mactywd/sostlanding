@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  Sette pagine, scritte a mano. <lastmod> va aggiornata quando il contenuto di
+  Dieci pagine, scritte a mano. <lastmod> va aggiornata quando il contenuto di
   una pagina cambia davvero: una data ferma e' meglio di una data sbagliata,
   perche' Google smette di fidarsi di lastmod se lo trova inattendibile.
   Le pagine legali cambiano di rado ma contano: /luce/privacy/ e' l'URL che la
@@ -11,7 +11,7 @@
 
   <url>
     <loc>https://goldenhourai.it/</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -25,7 +25,7 @@
 
   <url>
     <loc>https://goldenhourai.it/aurora/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -33,6 +33,27 @@
   <url>
     <loc>https://goldenhourai.it/atelier/</loc>
     <lastmod>2026-09-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://goldenhourai.it/cezanne/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://goldenhourai.it/didattica/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://goldenhourai.it/workshop/</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

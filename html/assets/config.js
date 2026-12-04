@@ -7,6 +7,8 @@ window.SITE_CONFIG = {
   siteRoot:        'https://goldenhourai.it',
   urlAurora:       '/aurora',
   urlAtelier:      '/atelier',
+  urlCezanne:      '/cezanne/',
+  urlDidattica:    '/didattica/',
   urlPrivacy:      '/privacy/',
   urlLuce:         '/luce/',
   urlLucePrivacy:  '/luce/privacy/',
@@ -18,7 +20,5 @@ window.SITE_CONFIG = {
   urlGosTermini:   '/luce/termini/',
   emailAtelier:    'atelier@goldenhourai.it',
   sainetUrl:       'https://sainet.it',
-  // Path deciso ma non ancora esistente: nel footer Workshop e' testo, non un
-  // link. Quando la pagina c'e', basta rimettere l'<a data-config="workshops">.
-  workshopsUrl:    '/workshop',
+  workshopsUrl:    '/workshop/',
 };

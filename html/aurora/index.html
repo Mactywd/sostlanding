@@ -4,7 +4,7 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Aurora · GoldenHour AI</title>
-  <meta name="description" content="Aurora è il gestionale di sostituzioni docenti per le scuole italiane. Orario, assenze e uscite didattiche in un unico posto; il piano di sostituzioni del giorno viene generato seguendo le regole della tua scuola."/>
+  <meta name="description" content="Aurora è il gestionale per le scuole italiane, in tre moduli: il piano di sostituzioni del giorno, la formazione delle classi prime e il generatore d'orario. Vincoli e criteri si configurano scuola per scuola."/>
 
   <link rel="icon" href="/assets/favicon.png" type="image/png"/>
 
@@ -12,7 +12,7 @@
   <link href="/assets/fonts.css?v=6d4bf372" rel="stylesheet"/>
 
   <link rel="stylesheet" href="../shared.css?v=8922ee96"/>
-  <link rel="stylesheet" href="styles.css?v=07fc5ebb"/>
+  <link rel="stylesheet" href="styles.css?v=54e142f7"/>
 </head>
 <body>
 
@@ -25,9 +25,10 @@
         <span class="product">Aurora</span>
       </a>
       <nav class="nav-links" aria-label="Navigazione principale">
-        <a href="#funzionalita">Funzioni</a>
-        <a href="#come-funziona">Come funziona</a>
-        <a href="#logica">Logica di assegnazione</a>
+        <a href="#funzionalita">Sostituzioni</a>
+        <a href="#classi-prime">Classi prime</a>
+        <a href="#orario">Orario</a>
+        <a href="#logica">Regole</a>
         <a href="#contatti">Contatti</a>
       </nav>
       <div class="header-actions">
@@ -51,7 +52,7 @@
       <span class="eyebrow">Gestionale per le scuole</span>
       <h1>Aurora</h1>
       <p class="lead">
-        Aurora tiene in un unico posto l'orario della scuola, le assenze dei docenti e le uscite didattiche. Da questi dati genera il piano di sostituzioni della giornata, applicando le regole di assegnazione del tuo istituto.
+        Aurora è il gestionale della vicepresidenza, in tre moduli. Genera il piano di sostituzioni della giornata, compone le classi prime a partire dalle domande di iscrizione e calcola l'orario del nuovo anno. Ogni modulo segue i vincoli e i criteri del tuo istituto.
       </p>
       <div class="hero-cta">
         <a href="#contatti" class="btn btn-primary">
@@ -82,12 +83,40 @@
     </div>
   </section>
 
-  <!-- FEATURES -->
+  <!-- MODULI -->
+  <section class="modules" id="moduli">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Moduli</span>
+        <h2>Tre moduli sugli stessi dati della scuola</h2>
+        <p>Classi, docenti e orario si caricano una volta. I tre moduli lavorano sugli stessi dati: l'orario calcolato dal generatore è quello che usano le sostituzioni.</p>
+      </div>
+      <div class="modules-grid">
+        <a class="module" href="#funzionalita">
+          <span class="module-num">01</span>
+          <h3>Sostituzioni</h3>
+          <p>Assenze e uscite didattiche in un posto solo. Ogni mattina il piano delle ore scoperte, classe per classe, con il sostituto assegnato.</p>
+        </a>
+        <a class="module" href="#classi-prime">
+          <span class="module-num">02</span>
+          <h3>Classi prime</h3>
+          <p>Dalle domande di iscrizione alla composizione delle classi, con gli scenari di apertura delle sezioni e una pagella dei criteri rispettati.</p>
+        </a>
+        <a class="module" href="#orario">
+          <span class="module-num">03</span>
+          <h3>Generatore d'orario</h3>
+          <p>L'orario del nuovo anno, calcolato a partire da quello dell'anno prima e dai vincoli di docenti, classi, aule e sedi.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES: sostituzioni -->
   <section class="features" id="funzionalita">
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">Funzioni</span>
-        <h2>Cosa fa Aurora</h2>
+        <span class="eyebrow">Sostituzioni</span>
+        <h2>Il piano di sostituzioni della giornata</h2>
         <p>Le funzioni sono nate seguendo il lavoro di una vicepresidenza in una giornata normale.</p>
       </div>
       <div class="features-grid">
@@ -142,7 +171,7 @@
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Come funziona</span>
-        <h2>Dall'avvio all'uso quotidiano</h2>
+        <h2>Le sostituzioni, dall'avvio all'uso quotidiano</h2>
         <p>I primi due passaggi si fanno una volta sola, a inizio anno. Il terzo è la routine di ogni mattina.</p>
       </div>
       <div class="steps">
@@ -165,13 +194,113 @@
     </div>
   </section>
 
+  <!-- CLASSI PRIME -->
+  <section class="module-sec" id="classi-prime">
+    <div class="container module-split">
+      <div class="module-text">
+        <span class="eyebrow">Classi prime</span>
+        <h2>La formazione delle classi prime</h2>
+        <p>Aurora raccoglie le domande di iscrizione e propone come distribuire gli studenti nelle sezioni, rispettando i vincoli che la scuola ha scelto. Ogni anno scolastico è una campagna, che si può duplicare per preparare l'anno dopo.</p>
+        <ul class="points">
+          <li><strong>Indirizzi e sezioni.</strong> Per ogni sezione la capienza minima, ottimale e massima, e la priorità di apertura.</li>
+          <li><strong>Le domande.</strong> Le famiglie compilano un modulo pubblico, con i campi che decide la scuola; la segreteria può aggiungere campi riservati e le coppie di studenti da tenere separati.</li>
+          <li><strong>Scenari di apertura.</strong> Quante sezioni aprire per ogni indirizzo. Gli scenari che non stanno in piedi sono elencati con il motivo.</li>
+          <li><strong>Generazione e tabellone.</strong> Le classi proposte, una colonna per sezione. Si spostano studenti a mano, con un avviso se lo spostamento rompe un vincolo, e si rigenera tenendo fermi quelli già sistemati.</li>
+          <li><strong>Pagella.</strong> Per ogni criterio, quanto è rispettato e con quale peso; quante richieste di amicizia sono soddisfatte.</li>
+          <li><strong>Pubblicazione.</strong> La generazione si pubblica e si scarica in Excel o CSV: elenchi per classe, tabellone e cambiamenti rispetto alla versione pubblicata.</li>
+        </ul>
+      </div>
+
+      <!-- Specchietto: replica del tabellone di Classi Prime (GenerazionePanel,
+           Tabellone). Resta in italiano, nomi di fantasia. -->
+      <div class="pv">
+        <div class="pv-head">
+          <span class="title">Classi Prime · Tabellone</span>
+          <span class="tag">Generazione</span>
+        </div>
+        <div class="pv-actions">
+          <span class="pv-btn">Rigenera tenendo fermi 2</span>
+          <span class="pv-btn ghost">Pubblica</span>
+          <span class="pv-btn ghost">Scarica classi ▾</span>
+        </div>
+        <div class="board">
+          <div class="board-col">
+            <div class="board-head"><strong>1A</strong><span>24 / 25 <em>(min 20, max 27)</em></span></div>
+            <div class="board-row"><input type="checkbox" checked disabled aria-label="Tenuto fermo"/><span>Bianchi Giulia</span><em>Scientifico</em></div>
+            <div class="board-row"><input type="checkbox" disabled aria-label="Tenuto fermo"/><span>Conti Marco</span><em>Scientifico</em></div>
+            <div class="board-row"><input type="checkbox" disabled aria-label="Tenuto fermo"/><span>Ferri Elena</span><em>Scientifico</em></div>
+          </div>
+          <div class="board-col">
+            <div class="board-head"><strong>1B</strong><span>25 / 25 <em>(min 20, max 27)</em></span></div>
+            <div class="board-row"><input type="checkbox" checked disabled aria-label="Tenuto fermo"/><span>Galli Luca</span><em>Scienze applicate</em></div>
+            <div class="board-row warn"><input type="checkbox" disabled aria-label="Tenuto fermo"/><span>⚠ Moretti Sara</span><em>Scienze applicate</em></div>
+            <div class="board-row"><input type="checkbox" disabled aria-label="Tenuto fermo"/><span>Rossi Andrea</span><em>Scienze applicate</em></div>
+          </div>
+          <div class="board-col">
+            <div class="board-head"><strong>Non assegnati</strong><span>0</span></div>
+          </div>
+        </div>
+        <div class="pagella">
+          <div class="pagella-title">Pagella <span>costo totale 14</span></div>
+          <div class="pagella-row head"><span>Criterio</span><span>Peso</span><span>Costo</span></div>
+          <div class="pagella-row"><span>Equilibrio fra le sezioni</span><span>alto</span><span>6</span></div>
+          <div class="pagella-row"><span>Amicizie</span><span>medio</span><span>8</span></div>
+          <div class="pagella-foot">Amicizie soddisfatte: <strong>31</strong> su 36.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GENERATORE D'ORARIO -->
+  <section class="module-sec alt" id="orario">
+    <div class="container module-split reverse">
+      <div class="module-text">
+        <span class="eyebrow">Generatore d'orario</span>
+        <h2>Il calcolo dell'orario del nuovo anno</h2>
+        <p>Il generatore parte dall'orario dell'anno prima, già in Aurora o esportato da EDT, e da un questionario su quello che manca. Calcola l'orario nuovo e lo pubblica nell'orario della scuola, lo stesso che usano le sostituzioni.</p>
+        <ul class="points">
+          <li><strong>Il questionario.</strong> Sedi e tempi di spostamento, aule e capienze, laboratori e personale tecnico, classi articolate, periodi dell'anno.</li>
+          <li><strong>Vincoli di docenti e classi.</strong> Indisponibilità, ore e giorni di presenza, mezze giornate e giorni liberi, buchi, cambi di sede.</li>
+          <li><strong>Regole delle materie.</strong> Incompatibilità, ordine, ore al giorno.</li>
+          <li><strong>Criteri di qualità in ordine.</strong> La scuola decide quali criteri contano di più, per i docenti e per le classi: buchi, ore isolate, mezze giornate libere, equilibrio delle materie.</li>
+          <li><strong>Aule.</strong> Le aule si assegnano in un secondo passaggio, sull'orario già calcolato.</li>
+          <li><strong>Quando un'attività non entra.</strong> Il generatore spiega quale vincolo lo impedisce e quale si potrebbe allentare. Quali vincoli si possono allentare, e di quanto, lo decide la scuola.</li>
+        </ul>
+      </div>
+
+      <!-- Specchietto: replica della schermata "Modifica Orario" (Orario.tsx),
+           cioe' l'orario della scuola in cui il generatore pubblica il
+           risultato. Il generatore non ha una schermata propria. -->
+      <div class="pv">
+        <div class="pv-head">
+          <span class="title">Aurora · Modifica Orario</span>
+          <span class="tag">Orario pubblicato</span>
+        </div>
+        <div class="tt-wrap">
+          <table class="tt">
+            <thead>
+              <tr><th rowspan="2" class="tt-doc">Docente</th><th colspan="3">Lunedì</th></tr>
+              <tr><th>1<small>8:00-9:00</small></th><th>2<small>9:00-10:00</small></th><th>3<small>10:00-11:00</small></th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="tt-doc">BIANCHI</td><td><b>3A</b><span>Matematica</span></td><td><b>3A</b><span>Fisica</span></td><td></td></tr>
+              <tr><td class="tt-doc">CONTI</td><td class="disp"><span>Disposizione</span></td><td><b>4B</b><span>Italiano</span></td><td><b>4B</b><span>Latino</span></td></tr>
+              <tr><td class="tt-doc">FERRARI</td><td><b>5C</b><span>Inglese</span></td><td class="disp"><span>Ricevimento</span></td><td><b>3A</b><span>Inglese</span></td></tr>
+              <tr><td class="tt-doc">MARCHETTI</td><td><b>4B</b><span>Storia</span></td><td></td><td><b>5C</b><span>Filosofia</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- LOGICA CONFIGURABILE -->
   <section class="logic" id="logica">
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Logica di assegnazione</span>
         <h2>Non esiste una regola valida per tutte le scuole</h2>
-        <p>Ogni istituto copre le assenze a modo suo, e quel modo nasce da accordi interni, contrattazione e abitudini consolidate. Aurora non impone un criterio proprio: riproduce il vostro. Ecco cosa viene definito in fase di setup.</p>
+        <p>Ogni istituto copre le assenze, forma le classi e costruisce l'orario a modo suo, e quel modo nasce da accordi interni, contrattazione e abitudini consolidate. Aurora non impone un criterio proprio: riproduce il vostro. Per le sostituzioni, ecco cosa viene definito in fase di setup; vincoli e criteri delle classi prime e dell'orario si configurano allo stesso modo, scuola per scuola.</p>
       </div>
 
       <ul class="rules">
@@ -211,7 +340,7 @@
       <div class="contact-info">
         <span class="eyebrow">Contatti</span>
         <h2>Parliamo della tua scuola</h2>
-        <p>Mezz'ora per capire come vengono gestite oggi le sostituzioni nel tuo istituto e vedere Aurora su un caso concreto. Se non è lo strumento giusto per voi, lo diciamo.</p>
+        <p>Mezz'ora per capire come vengono gestite oggi sostituzioni, classi prime e orario nel tuo istituto e vedere Aurora su un caso concreto. Se non è lo strumento giusto per voi, lo diciamo.</p>
         <div class="contact-meta">
           <div class="row">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l1.5 3.5L20 9l-3.5 1.5L15 14l-1.5-3.5L10 9l3.5-1.5L15 4z"/><path d="M3 21l9-9"/></svg>
@@ -272,13 +401,12 @@
         <div>
           <h4>Prodotti</h4>
           <ul>
-            <li><a href="https://goldenhourai.it/#products" data-config="siteRoot" data-config-hash="/#products">Cezànne · Hospitality</a></li>
+            <li><a href="/cezanne/" data-config="cezanne">Cezànne · Assistente clienti</a></li>
             <li><a href="/aurora" data-config="aurora">Aurora · Education</a></li>
+            <li><a href="/didattica/" data-config="didattica">Didattica AI · Education</a></li>
             <li><a href="/atelier" data-config="atelier">Atelier · Luxury &amp; Retail</a></li>
             <li><a href="/luce/" data-config="luce">Luce</a></li>
-            <!-- Workshop non e' ancora una pagina: testo semplice, non link.
-                 Vedi il commento in html/index.html. -->
-            <li><span>Workshop</span></li>
+            <li><a href="/workshop/" data-config="workshops">Workshop</a></li>
           </ul>
         </div>
 
@@ -306,7 +434,7 @@
       const cfg = window.SITE_CONFIG;
       if (!cfg) return;
       // Link: data-config="<nome>" -> chiave URL in SITE_CONFIG.
-      const links = { sainet: 'sainetUrl', workshops: 'workshopsUrl', aurora: 'urlAurora', atelier: 'urlAtelier', privacy: 'urlPrivacy', luce: 'urlLuce', lucePrivacy: 'urlLucePrivacy', luceTermini: 'urlLuceTermini' };
+      const links = { sainet: 'sainetUrl', workshops: 'workshopsUrl', aurora: 'urlAurora', atelier: 'urlAtelier', privacy: 'urlPrivacy', luce: 'urlLuce', lucePrivacy: 'urlLucePrivacy', luceTermini: 'urlLuceTermini', cezanne: 'urlCezanne', didattica: 'urlDidattica' };
       Object.keys(links).forEach(name => {
         const url = cfg[links[name]];
         // '#' e' il segnaposto di un URL non ancora deciso: meglio lasciare

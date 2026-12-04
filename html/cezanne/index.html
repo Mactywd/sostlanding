@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cezànne · GoldenHour AI</title>
+  <meta name="description" content="Cezànne è l'assistente che risponde alle domande dei visitatori sul sito di un'azienda, usando solo i contenuti che l'azienda approva, e raccoglie le richieste di contatto con un riepilogo per il team."/>
+
+  <link rel="icon" href="/assets/favicon.png" type="image/png"/>
+
+  <link rel="preload" href="/assets/fonts.css?v=6d4bf372" as="style"/>
+  <link href="/assets/fonts.css?v=6d4bf372" rel="stylesheet"/>
+
+  <link rel="stylesheet" href="../shared.css?v=8922ee96"/>
+  <link rel="stylesheet" href="styles.css?v=2280da45"/>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container row">
+      <a href="/" class="brand" aria-label="GoldenHour AI · Cezànne">
+        <span>GoldenHour AI</span>
+        <span class="sep">/</span>
+        <span class="product">Cezànne</span>
+      </a>
+      <nav class="nav-links" aria-label="Navigazione principale">
+        <a href="#funzioni">Funzioni</a>
+        <a href="#come-funziona">Come funziona</a>
+        <a href="#configurazione">Cosa si configura</a>
+        <a href="#contatti">Contatti</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Cambia tema">
+          <svg id="themeIconLight" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg id="themeIconDark" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <a href="#contatti" class="btn btn-primary btn-sm">Prenota una call</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+
+      <div class="hero-logo">
+        <img src="assets/logo_with_tagline.png" alt="GoldenHour AI"/>
+      </div>
+
+      <span class="eyebrow">Assistente clienti</span>
+      <h1>Cezànne</h1>
+      <p class="lead">
+        Cezànne risponde alle domande di chi visita il sito di un'azienda, usando solo i contenuti che l'azienda ha approvato. Quando il visitatore vuole essere ricontattato, gli fa le domande che servono al team e gli manda un riepilogo della richiesta.
+      </p>
+      <div class="hero-cta">
+        <a href="#contatti" class="btn btn-primary">
+          Prenota una call
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#come-funziona" class="btn btn-ghost">Come funziona</a>
+      </div>
+      <div class="hero-meta">
+        <span>Una chat da aggiungere al sito</span>
+        <span class="dot"></span>
+        <span>Risponde solo da contenuti approvati</span>
+        <span class="dot"></span>
+        <span>Riepilogo della richiesta al team</span>
+      </div>
+
+      <!-- Specchietto: azienda di fantasia, niente brand reali. -->
+      <div class="mockup-wrap">
+        <div class="cz-mockup">
+          <div class="cz-chat">
+            <div class="cz-head"><span class="pip"></span>Chat sul sito · Cezànne</div>
+            <div class="cz-bubble user">Fate anche l'installazione, o solo la fornitura?</div>
+            <div class="cz-bubble ai">Entrambe: puoi chiedere solo la fornitura oppure fornitura e posa. Tempi e costi dipendono dal progetto, e li definisce il team dopo un sopralluogo.</div>
+            <span class="cz-src">Fonte: FAQ approvata · Servizi</span>
+            <div class="cz-bubble ai">Vuoi che ti ricontatti qualcuno? Per indirizzarti alla persona giusta: la richiesta riguarda un'azienda o un privato?</div>
+            <div class="cz-choices"><span>Azienda</span><span>Privato</span><span>Salta</span></div>
+          </div>
+          <div class="cz-lead">
+            <div class="cz-head">Riepilogo per il team</div>
+            <span class="cz-level">Da ricontattare subito</span>
+            <dl>
+              <div class="row"><dt>Profilo</dt><dd>Azienda</dd></div>
+              <div class="row"><dt>Richiesta</dt><dd>Fornitura e posa, nuova sede</dd></div>
+              <div class="row"><dt>Tempi</dt><dd>Entro 6 mesi</dd></div>
+              <div class="row"><dt>Domande</dt><dd>Garanzia sull'installazione</dd></div>
+              <div class="row"><dt>Pagina</dt><dd>/servizi/</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FUNZIONI -->
+  <section class="features" id="funzioni">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Funzioni</span>
+        <h2>Cosa fa Cezànne</h2>
+        <p>Una chat sul sito che risponde, raccoglie la richiesta e la passa alla persona giusta.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature">
+          <div class="ico">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <h3>Chat sul sito</h3>
+          <p>Una bolla in un angolo delle pagine, che si apre al clic. Si aggiunge al sito con uno script; per i siti WordPress c'è un plugin.</p>
+        </div>
+        <div class="feature">
+          <div class="ico">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></svg>
+          </div>
+          <h3>Risposte da contenuti approvati</h3>
+          <p>Risponde partendo dalle FAQ approvate dall'azienda e dalle pagine del sito, e indica la pagina da cui viene la risposta. Se la risposta non c'è, non la inventa: passa la domanda al team.</p>
+        </div>
+        <div class="feature">
+          <div class="ico">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </div>
+          <h3>Domande di qualificazione</h3>
+          <p>Quando il visitatore vuole essere ricontattato, Cezànne gli fa le domande che servono al team, con risposte a scelta dove possibile. Il visitatore può rispondere o saltarle.</p>
+        </div>
+        <div class="feature">
+          <div class="ico">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+          </div>
+          <h3>Riepilogo della richiesta</h3>
+          <p>Prima dell'invio il visitatore rilegge il riepilogo e lo conferma. La richiesta arriva per email al referente indicato dall'azienda, con le risposte e le pagine viste.</p>
+        </div>
+        <div class="feature">
+          <div class="ico">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+          </div>
+          <h3>Lingua del visitatore</h3>
+          <p>Risponde nella lingua in cui scrive il visitatore. Bottoni, moduli e testi fissi sono tradotti nelle lingue scelte dall'azienda.</p>
+        </div>
+        <div class="feature">
+          <div class="ico">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>
+          </div>
+          <h3>Pannello per il team</h3>
+          <p>Le conversazioni, le richieste raccolte e una valutazione di ogni chat. Il resoconto del periodo segnala gli argomenti su cui i visitatori non hanno trovato risposta.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COME FUNZIONA -->
+  <section class="how" id="come-funziona">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Come funziona</span>
+        <h2>Dai contenuti dell'azienda alla chat sul sito</h2>
+        <p>I primi due passaggi si fanno all'avvio, insieme all'azienda. Il terzo è l'uso di tutti i giorni.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <span class="num">1</span>
+          <h3>Contenuti e regole</h3>
+          <p>Raccogliamo le risposte che l'azienda approva e le pagine del sito da usare, insieme alle cose che l'assistente non deve mai dire o promettere.</p>
+        </div>
+        <div class="step">
+          <span class="num">2</span>
+          <h3>Domande e destinatari</h3>
+          <p>Definiamo con l'azienda le domande per qualificare una richiesta, i criteri per capire quali ricontattare per prime e a chi far arrivare il riepilogo.</p>
+        </div>
+        <div class="step">
+          <span class="num">3</span>
+          <h3>Sul sito</h3>
+          <p>La chat va sulle pagine del sito. Le richieste arrivano al team per email; il pannello mostra le conversazioni e le domande rimaste senza risposta, da aggiungere ai contenuti.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COSA SI CONFIGURA -->
+  <section class="config" id="configurazione">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Cosa si configura</span>
+        <h2>Ogni azienda decide cosa può dire l'assistente</h2>
+        <p>Cezànne non ha un copione proprio: lavora con i contenuti e le regole dell'azienda. Ecco cosa si definisce all'avvio.</p>
+      </div>
+
+      <ul class="rules">
+        <li>
+          <h3>I contenuti ammessi</h3>
+          <p>Le risposte approvate, scritte o rilette dall'azienda, e le pagine del sito da cui l'assistente può attingere. Fuori da questi contenuti non risponde.</p>
+        </li>
+        <li>
+          <h3>I divieti</h3>
+          <p>Le cose da non dire, offrire o promettere mai: per esempio prezzi, tempi o servizi che l'azienda non vuole indicare in chat.</p>
+        </li>
+        <li>
+          <h3>Le domande di qualificazione</h3>
+          <p>Quali domande fare a chi chiede di essere ricontattato, in che ordine, con quali risposte a scelta e quali si possono saltare.</p>
+        </li>
+        <li>
+          <h3>Le priorità</h3>
+          <p>I criteri con cui una richiesta viene segnata come da ricontattare subito, da seguire o non pertinente.</p>
+        </li>
+        <li>
+          <h3>Dove arriva il riepilogo</h3>
+          <p>Gli indirizzi a cui arrivano le richieste, ed eventualmente un referente diverso per paese o per lingua del visitatore.</p>
+        </li>
+        <li>
+          <h3>Le lingue</h3>
+          <p>Le lingue in cui sono tradotti bottoni, moduli e testi fissi della chat.</p>
+        </li>
+      </ul>
+
+      <p class="rules-note">I contenuti si aggiornano a mano, quando l'azienda corregge o aggiunge una risposta. Il resoconto del pannello indica quali argomenti mancano.</p>
+    </div>
+  </section>
+
+  <!-- CONTATTI -->
+  <section class="contact" id="contatti">
+    <div class="container contact-grid">
+      <div class="contact-info">
+        <span class="eyebrow">Contatti</span>
+        <h2>Parliamo del tuo sito</h2>
+        <p>Mezz'ora per capire che domande arrivano oggi dal sito e chi le gestisce, e vedere come risponderebbe Cezànne. Se non è lo strumento giusto per voi, lo diciamo.</p>
+        <div class="contact-meta">
+          <div class="row">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l1.5 3.5L20 9l-3.5 1.5L15 14l-1.5-3.5L10 9l3.5-1.5L15 4z"/><path d="M3 21l9-9"/></svg>
+            <span>Mezz'ora, senza presentazione commerciale</span>
+          </div>
+          <div class="row">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+            <a href="mailto:info@goldenhourai.it" data-config="emailMain">info@goldenhourai.it</a>
+          </div>
+          <div class="row">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-7 7-12a7 7 0 1 0-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            <span>Supporto in italiano · team in Italia</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="calendly-card">
+        <div id="calendlyWidget" style="min-width:280px;height:700px;">
+          <div class="cal-consent">
+            <svg class="ico" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+            <div class="t">Prenota una call</div>
+            <p class="d">Il calendario è ospitato da Calendly. Caricandolo, il browser si collega a calendly.com, che riceve il tuo indirizzo IP e imposta i propri cookie. Finché non lo carichi, verso Calendly non parte nessuna richiesta.</p>
+            <button type="button" class="btn btn-primary" id="calLoad">Mostra il calendario</button>
+            <a class="alt" id="calDirect" href="#" target="_blank" rel="noopener">Oppure aprilo su calendly.com</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="foot-grid">
+
+        <div class="foot-brand-col">
+          <div class="foot-brand">
+            <img src="assets/goldenhour-symbol.png" alt=""/>
+            <span>Golden Hour AI</span>
+          </div>
+          <p class="foot-payoff">Reclaim your time.</p>
+          <p class="foot-desc">Portiamo l'AI dentro le PMI. Educhiamo, mappiamo, costruiamo un passo alla volta, al fianco di chi guida l'azienda.</p>
+        </div>
+
+        <div>
+          <h4>Community</h4>
+          <ul>
+            <li><a href="https://sainet.it" data-config="sainet"><span class="foot-sainet"><span class="pip"></span>SAINET · Siena AI Network</span></a></li>
+          </ul>
+          <h4>Navigazione</h4>
+          <ul>
+            <li><a href="https://goldenhourai.it/#method" data-config="siteRoot" data-config-hash="/#method">Metodo</a></li>
+            <li><a href="https://goldenhourai.it/#products" data-config="siteRoot" data-config-hash="/#products">Prodotti</a></li>
+            <li><a href="https://goldenhourai.it/#contact" data-config="siteRoot" data-config-hash="/#contact">Prenota una call</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Prodotti</h4>
+          <ul>
+            <li><a href="/cezanne/" data-config="cezanne">Cezànne · Assistente clienti</a></li>
+            <li><a href="/aurora" data-config="aurora">Aurora · Education</a></li>
+            <li><a href="/didattica/" data-config="didattica">Didattica AI · Education</a></li>
+            <li><a href="/atelier" data-config="atelier">Atelier · Luxury &amp; Retail</a></li>
+            <li><a href="/luce/" data-config="luce">Luce</a></li>
+            <li><a href="/workshop/" data-config="workshops">Workshop</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Contatti</h4>
+          <ul>
+            <li>Sede legale<br/><span>Siena, Toscana, Italia</span></li>
+            <li><a href="mailto:info@goldenhourai.it" data-config="emailMain">info@goldenhourai.it</a></li>
+          </ul>
+        </div>
+
+      </div>
+      <div class="foot-bottom">
+        <span>© 2026 Golden Hour AI · Simone Mattera · P.IVA 01556970521</span>
+        <span><a href="/privacy/" data-config="privacy">Privacy</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/config.js"></script>
+  <script>
+    // Config — stesso blocco su tutte le pagine: se cambia qui, cambia anche
+    // in html/index.html, nelle altre sotto-landing e in template.html.
+    (function() {
+      const cfg = window.SITE_CONFIG;
+      if (!cfg) return;
+      // Link: data-config="<nome>" -> chiave URL in SITE_CONFIG.
+      const links = { sainet: 'sainetUrl', workshops: 'workshopsUrl', aurora: 'urlAurora', atelier: 'urlAtelier', privacy: 'urlPrivacy', luce: 'urlLuce', lucePrivacy: 'urlLucePrivacy', luceTermini: 'urlLuceTermini', cezanne: 'urlCezanne', didattica: 'urlDidattica' };
+      Object.keys(links).forEach(name => {
+        const url = cfg[links[name]];
+        // '#' e' il segnaposto di un URL non ancora deciso: meglio lasciare
+        // l'href com'e' che promettere una destinazione che non esiste.
+        if (!url || url === '#') return;
+        document.querySelectorAll('[data-config="' + name + '"]').forEach(el => { el.href = url; });
+      });
+      // Email: href e testo insieme, cosi' l'indirizzo mostrato non puo'
+      // divergere da quello che si apre nel client di posta.
+      ['emailMain', 'emailAurora', 'emailAtelier'].forEach(key => {
+        if (!cfg[key]) return;
+        document.querySelectorAll('[data-config="' + key + '"]').forEach(el => {
+          el.href = 'mailto:' + cfg[key];
+          el.textContent = cfg[key];
+        });
+      });
+      // Usato dalle sotto-landing per tornare a una sezione della main landing.
+      document.querySelectorAll('[data-config="siteRoot"]').forEach(el => {
+        el.href = cfg.siteRoot + (el.dataset.configHash || '');
+      });
+    })();
+
+    // Theme toggle
+    (function () {
+      const toggle = document.getElementById('themeToggle');
+      const iconLight = document.getElementById('themeIconLight');
+      const iconDark  = document.getElementById('themeIconDark');
+      const html = document.documentElement;
+
+      const saved = localStorage.getItem('gh-theme') || 'light';
+      html.setAttribute('data-theme', saved);
+      if (saved === 'dark') {
+        iconLight.style.display = 'none';
+        iconDark.style.display  = 'block';
+      }
+
+      toggle.addEventListener('click', () => {
+        const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        html.setAttribute('data-theme', next);
+        localStorage.setItem('gh-theme', next);
+        iconLight.style.display = next === 'dark' ? 'none'  : 'block';
+        iconDark.style.display  = next === 'dark' ? 'block' : 'none';
+      });
+    })();
+
+    // Calendly a due clic. Il widget non e' nella pagina: al posto suo c'e' un
+    // segnaposto che dice cosa succede caricandolo. Finche' non si clicca, il
+    // browser non contatta calendly.com, quindi niente IP e niente cookie verso
+    // un terzo. Il clic e' il consenso, ed e' per questo che possiamo passare
+    // hide_gdpr_banner: l'informativa l'ha gia' data il segnaposto.
+    (function () {
+      const holder = document.getElementById('calendlyWidget');
+      const btn = document.getElementById('calLoad');
+      const direct = document.getElementById('calDirect');
+      const calUrl = (window.SITE_CONFIG && window.SITE_CONFIG.calendarUrl) || 'https://calendly.com/goldenhourai/discovery-call';
+      if (direct) direct.href = calUrl;
+      if (!holder || !btn) return;
+      btn.addEventListener('click', () => {
+        holder.innerHTML = '';
+        const w = document.createElement('div');
+        w.className = 'calendly-inline-widget';
+        w.style.cssText = 'min-width:280px;height:700px;';
+        w.setAttribute('data-url', calUrl + '?hide_gdpr_banner=1&primary_color=186628');
+        holder.appendChild(w);
+        // widget.js inizializza i .calendly-inline-widget che trova al
+        // caricamento, quindi va aggiunto dopo che il div e' nel DOM.
+        const s = document.createElement('script');
+        s.src = 'https://assets.calendly.com/assets/external/widget.js';
+        s.async = true;
+        document.body.appendChild(s);
+      }, { once: true });
+    })();
+  </script>
+</body>
+</html>
