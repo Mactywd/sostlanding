@@ -162,6 +162,129 @@
 }
 @media (max-width: 820px) { .rules { grid-template-columns: 1fr; } }
 
+/* ---------- Moduli ---------- */
+.modules { background: var(--bg); padding-bottom: 0; }
+.modules-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.module {
+  display: flex; flex-direction: column; gap: 10px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 28px;
+  color: inherit;
+  transition: border-color .15s, transform .15s;
+}
+.module:hover { border-color: var(--green); transform: translateY(-2px); }
+[data-theme="dark"] .module:hover { border-color: var(--gold-soft); }
+.module-num {
+  font-size: 12px; font-weight: 600; letter-spacing: 0.18em; color: var(--text-muted);
+  padding-bottom: 12px; border-bottom: 1px solid var(--border);
+}
+.module h3 { font-size: 20px; }
+.module p { font-size: 15px; line-height: 1.5; }
+@media (max-width: 900px) { .modules-grid { grid-template-columns: 1fr; } }
+
+/* ---------- Sezioni dei moduli (Classi prime, Orario) ---------- */
+.module-sec { background: var(--bg); border-top: 1px solid var(--border-soft); }
+.module-sec.alt { background: var(--bg-alt); }
+[data-theme="dark"] .module-sec.alt { background: color-mix(in oklab, var(--green-deep) 25%, var(--bg)); }
+.module-split {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 56px;
+  align-items: start;
+}
+.module-split.reverse .module-text { order: 2; }
+.module-split.reverse .pv { order: 1; }
+.module-text h2 { margin: 18px 0 14px; text-align: left; }
+.module-text > p { font-size: 16.5px; line-height: 1.6; margin-bottom: 20px; }
+.points { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
+.points li {
+  padding: 12px 2px;
+  border-bottom: 1px solid var(--border-soft);
+  font-size: 14.5px; line-height: 1.55; color: var(--text-muted);
+}
+.points strong { color: var(--text); font-weight: 600; }
+@media (max-width: 960px) {
+  .module-split { grid-template-columns: 1fr; gap: 36px; }
+  .module-split.reverse .module-text { order: 1; }
+  .module-split.reverse .pv { order: 2; }
+}
+
+/* ---------- Specchietti: repliche di schermate vere dell'app ----------
+   Restano in italiano e con dati di fantasia. */
+.pv {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-lg);
+  padding: 22px;
+  min-width: 0;
+}
+.pv-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--border);
+}
+.pv-head .title { font-weight: 600; font-size: 14px; }
+.pv-head .tag { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); white-space: nowrap; }
+.pv-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.pv-btn {
+  font-size: 12px; font-weight: 600;
+  background: var(--green); color: #fff;
+  border: 1px solid var(--green);
+  border-radius: var(--r-sm); padding: 6px 12px;
+}
+.pv-btn.ghost { background: transparent; color: var(--text); border-color: var(--border); }
+[data-theme="dark"] .pv-btn:not(.ghost) { background: var(--gold-soft); border-color: var(--gold-soft); color: #11201A; }
+
+/* Tabellone delle classi prime */
+.board { display: grid; grid-template-columns: 1fr 1fr 0.8fr; gap: 8px; }
+.board-col { background: var(--bg-alt); border: 1px solid var(--border-soft); border-radius: 10px; padding: 8px; min-width: 0; }
+.board-head { display: flex; flex-direction: column; gap: 2px; padding: 2px 4px 8px; font-size: 12px; }
+.board-head strong { font-size: 13px; }
+.board-head span { color: var(--text); }
+.board-head em { font-style: normal; color: var(--text-faint); }
+.board-row {
+  display: grid; grid-template-columns: auto 1fr; column-gap: 6px; align-items: center;
+  background: var(--card); border: 1px solid var(--border-soft); border-radius: 6px;
+  padding: 5px 6px; margin-top: 4px; font-size: 12px;
+}
+.board-row input { margin: 0; width: 12px; height: 12px; accent-color: var(--green); }
+.board-row span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.board-row em { grid-column: 2; font-style: normal; font-size: 10.5px; color: var(--text-faint); }
+.board-row.warn { border-color: color-mix(in oklab, var(--gold) 55%, transparent); }
+
+.pagella { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 12.5px; }
+.pagella-title { font-weight: 600; margin-bottom: 8px; }
+.pagella-title span { font-weight: 400; color: var(--text-muted); margin-left: 6px; }
+.pagella-row { display: grid; grid-template-columns: 1fr 70px 50px; gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--border-soft); }
+.pagella-row.head { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-muted); }
+.pagella-row span:last-child { text-align: right; }
+.pagella-foot { margin-top: 8px; color: var(--text-muted); }
+.pagella-foot strong { color: var(--text); }
+
+/* Orario della scuola (Modifica Orario) */
+.tt-wrap { overflow-x: auto; }
+.tt { width: 100%; border-collapse: collapse; font-size: 11.5px; min-width: 420px; }
+.tt th, .tt td { border: 1px solid var(--border); padding: 5px 6px; text-align: center; vertical-align: middle; }
+.tt thead th { background: var(--bg-alt); font-weight: 600; }
+.tt th small { display: block; font-weight: 400; font-size: 9.5px; color: var(--text-muted); }
+.tt .tt-doc { text-align: left; font-weight: 600; white-space: nowrap; }
+.tt td b { display: block; font-size: 12px; }
+.tt td span { color: var(--text-muted); font-size: 10.5px; }
+.tt td.disp { background: var(--green-light); }
+.tt td.disp span { color: var(--green); }
+[data-theme="dark"] .tt td.disp { background: color-mix(in oklab, var(--gold-soft) 10%, transparent); }
+[data-theme="dark"] .tt td.disp span { color: var(--gold-soft); }
+@media (max-width: 600px) {
+  .board { grid-template-columns: 1fr; }
+  .pv { padding: 16px; }
+}
+
 /* ---------- Contact ---------- */
 .contact {
   background: var(--bg-alt);
