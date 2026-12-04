@@ -1,12 +1,14 @@
 # Next steps
 
-_Ultimo aggiornamento: 2026-12-04 (fase notte: fatto «tutti i prodotti», in corso «SEO»)_
+_Ultimo aggiornamento: 2026-12-04 (fase notte: fatti «tutti i prodotti» e «SEO»)_
 
 ## Pronti per la notte
 
 ## Da approfondire (giorno)
 - [tbd] P2 · Atelier carica Calendly all'apertura della pagina (`widget.js` nel markup, trovato nella notte del 2026-12-04, già così su master): contatta `calendly.com` senza clic, contro la regola «zero terze parti al caricamento», e la privacy del sito diventa inesatta. Va portato a due clic come su `/aurora/` e `/luce/`; il fallback dell'URL Calendly in pagina è ancora un vecchio indirizzo personale invece di quello di `config.js`. TBD: priorità e conferma di Mattia (fuori scope del piano «tutti i prodotti»)
 - [idea] P3 · La 404 elenca Aurora, Atelier e Luce come pulsanti, ma non Cezànne, Didattica AI e Workshop (il piano chiedeva solo le chiavi di `applyConfig`)
+- [idea] P3 · Loghi molto pesanti: `logo_with_tagline.png` (1,4 MB, 2816×2816) e `goldenhour-symbol.png` (0,7 MB) si mostrano a 120 e 26 px, e ogni sotto-landing ne ha una copia sua. Versioni ridotte (con nome nuovo, la cache è `immutable`) alleggerirebbero ogni pagina
+- [idea] P3 · `/luce/` non parla di agenzie di marketing: la ricerca «AI per agenzie di marketing» del piano SEO non è entrata in title e description, perché la pagina non lo dice. Se è il pubblico giusto, va prima nel testo della pagina
 - [idea] P3 · Articoli o blog per farsi trovare su ricerche più ampie (AI per PMI, scuola, profumerie…)
 
 ## Bloccati
@@ -18,7 +20,7 @@ _Ultimo aggiornamento: 2026-12-04 (fase notte: fatto «tutti i prodotti», in co
 - Scheda Google Business per le ricerche locali (Siena), con nome, zona e contatti uguali a quelli del sito
 
 ## In corso
-- [in corso] P3 · SEO del sito → docs/plans/2026-12-04-seo.md · branch night/seo
 
 ## Fatti (recenti)
+- [fatto] 2026-12-04 · SEO del sito (title, description, canonical, Open Graph con immagini, dati strutturati, 301 da index.html, router www, luce-landing noindex, font e titoli) → branch night/seo, unito e pushato, deploy da fare (cambiano `nginx.conf` e `docker-compose.yml`: serve `docker compose up -d --force-recreate`, e **prima** il record DNS `www`). Report: docs/night-reports/2026-12-04.md
 - [fatto] 2026-12-04 · Il sito con tutti i prodotti GoldenHour (Cezànne assistente clienti, Aurora con tre moduli, Didattica AI, Workshop, via i numeri non veri) → branch night/prodotti-sito, unito e pushato, deploy da fare (cambia `nginx.conf`: serve `docker compose up -d --force-recreate`). Report: docs/night-reports/2026-12-04.md
