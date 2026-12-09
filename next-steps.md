@@ -2,6 +2,12 @@
 
 _Ultimo aggiornamento: 2026-12-04 (fase notte: fatti «tutti i prodotti» e «SEO»)_
 
+## Da Luce
+
+_Voci scritte da Luce dalle conversazioni. La fase giorno le sistema nelle sezioni giuste e le toglie da qui._
+
+- [idea] P3 · Prova del collegamento fra Luce e il backlog, da togliere (Luce, 2026-12-09, da Mattia Girellini)
+
 ## Pronti per la notte
 
 ## Da approfondire (giorno)
