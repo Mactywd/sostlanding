@@ -1,12 +1,11 @@
 # Next steps
 
-_Ultimo aggiornamento: 2026-12-11 (fase giorno: staging su gn1, Calendly a due clic su Atelier, 404 con tutti i prodotti, piano «Loghi leggeri»)_
+_Ultimo aggiornamento: 2026-12-11 (fase giorno: staging su gn1, Calendly a due clic su Atelier, 404 con tutti i prodotti, link con lo slash, piano «Loghi leggeri»)_
 
 ## Pronti per la notte
 - [pronto] P3 · Loghi leggeri: file ridotti in `html/assets/` (una copia sola per tutto il sito, nomi nuovi per la cache), via le copie nelle sotto-landing → docs/plans/2026-12-11-loghi-leggeri.md
 
 ## Da approfondire (giorno)
-- [idea] P3 · In `config.js` `urlAurora` e `urlAtelier` sono `/aurora` e `/atelier`, senza slash: ogni link del sito verso quelle pagine passa da un 301 prima di arrivare (le altre chiavi hanno lo slash)
 - [idea] P3 · Articoli o blog per farsi trovare su ricerche più ampie (AI per PMI, scuola, profumerie…)
 
 ## Bloccati
@@ -20,6 +19,7 @@ _Ultimo aggiornamento: 2026-12-11 (fase giorno: staging su gn1, Calendly a due c
 ## In corso
 
 ## Fatti (recenti)
+- [fatto] 2026-12-11 · I link verso Aurora e Atelier hanno lo slash finale (`config.js` e gli `href` di footer e schede): niente più 301 a ogni clic. Fatto in fase giorno su master, sullo staging, deploy da fare
 - [fatto] 2026-12-11 · La 404 ha i pulsanti di tutti i prodotti (aggiunti Cezànne, Didattica AI e Workshop, nell'ordine del footer): fatto in fase giorno su master, sullo staging, deploy da fare
 - [fatto] 2026-12-11 · Deciso con Mattia: `/luce/` resta per le PMI in generale; l'annuncio per agenzie (`/luce-landing/`) è una campagna mirata. Niente da cambiare
 - [fatto] 2026-12-11 · Atelier carica Calendly solo al clic, come le altre pagine (blocco copiato da `/cezanne/`; via il vecchio URL Calendly personale): fatto in fase giorno su master, sullo staging, deploy da fare

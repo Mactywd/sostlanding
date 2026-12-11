@@ -109,7 +109,7 @@ The GoldenHour main landing's education product card (section `#products`) refer
 - Product name: **Aurora** (ex "Sostituzioni")
 - Metrics: **1h+ → 5min** risparmiate ogni mattina / **<10 sec** per generare il piano
 - Quote attribution: **Sergio Valentini, Liceo Scientifico Galileo Galilei, Siena**: citazione reale e autorizzata (Mattia, 2026-12-04), come le due metriche
-- CTA button links to `/aurora`
+- CTA button links to `/aurora/`
 - La scheda e la pagina presentano i **tre moduli** (sostituzioni, classi prime, generatore d'orario) allo stesso livello, tutti disponibili. Gli specchietti di `/aurora/` replicano schermate vere: il tabellone di Classi Prime (`frontend/src/components/ClassiPrime/`) e «Modifica Orario» (`frontend/src/components/Orario/`), cioè l'orario della scuola in cui il generatore pubblica il risultato. Il generatore non ha una schermata propria: non disegnarne una inventata
 - Lo specchietto del prodotto (`.subs-*` in `html/index.html`) replica la schermata "Genera Sostituzioni" dell'app reale (`~/coding/scuola/sostituzioni`, componente `frontend/src/components/Sostituzioni/`). Se cambia la UI dell'app, aggiornare qui.
 
