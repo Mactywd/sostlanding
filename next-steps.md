@@ -1,12 +1,12 @@
 # Next steps
 
-_Ultimo aggiornamento: 2026-12-11 (fase giorno: staging su gn1, Calendly a due clic su Atelier, 404 con tutti i prodotti, link con lo slash, piano «Loghi leggeri»)_
+_Ultimo aggiornamento: 2026-12-11 (fase notte: «Loghi leggeri» fatto, unito, pushato e sullo staging)_
 
 ## Pronti per la notte
-- [pronto] P3 · Loghi leggeri: file ridotti in `html/assets/` (una copia sola per tutto il sito, nomi nuovi per la cache), via le copie nelle sotto-landing → docs/plans/2026-12-11-loghi-leggeri.md
 
 ## Da approfondire (giorno)
 - [idea] P3 · Articoli o blog per farsi trovare su ricerche più ampie (AI per PMI, scuola, profumerie…)
+- [tbd] P3 · Completare la «File structure» di `CLAUDE.md` con i loghi nuovi (`logo-tagline-400.png`, `symbol-80.png`, `logo-96.png`, `logo-512.png`), `scripts/make-logos.py` e `scripts/logos/`: la notte ha tolto le righe delle copie cancellate, ma le aggiunte sono state rifiutate dai permessi della sessione. Testo pronto nel report 2026-12-11. TBD: lo fa Mattia o una sessione giorno
 
 ## Bloccati
 - [bloccato] P3 · Nuovo nome di Cezànne: rinominare scheda, footer, pagina e `config.js`, con un 301 da `/cezanne/` al percorso nuovo — attende: il nome definitivo da Mattia. Va fatto dopo il piano «tutti i prodotti»
@@ -19,6 +19,7 @@ _Ultimo aggiornamento: 2026-12-11 (fase giorno: staging su gn1, Calendly a due c
 ## In corso
 
 ## Fatti (recenti)
+- [fatto] 2026-12-11 · Loghi leggeri: quattro PNG ridotti in `html/assets/` (da ~2,1 MB a 62 KB di loghi per sotto-landing), una copia sola con percorso assoluto, via le copie nelle sotto-landing → branch night/loghi-leggeri (da revisionare), unito in master, pushato e sullo staging; deploy da fare (niente `nginx.conf`: basta il pull). Report: docs/night-reports/2026-12-11.md
 - [fatto] 2026-12-11 · I link verso Aurora e Atelier hanno lo slash finale (`config.js` e gli `href` di footer e schede): niente più 301 a ogni clic. Fatto in fase giorno su master, sullo staging, deploy da fare
 - [fatto] 2026-12-11 · La 404 ha i pulsanti di tutti i prodotti (aggiunti Cezànne, Didattica AI e Workshop, nell'ordine del footer): fatto in fase giorno su master, sullo staging, deploy da fare
 - [fatto] 2026-12-11 · Deciso con Mattia: `/luce/` resta per le PMI in generale; l'annuncio per agenzie (`/luce-landing/`) è una campagna mirata. Niente da cambiare
