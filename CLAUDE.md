@@ -35,9 +35,6 @@ html/
     index.html            # Aurora product landing
     styles.css            # Aurora stylesheet
     assets/
-      goldenhour-symbol.png
-      goldenhour-logo.png
-      logo_with_tagline.png
       demoshort.mp4        # Hero demo video
   luce/
     index.html            # Landing di Luce (video, cosa fa, questionario, Calendly a due clic)
@@ -46,16 +43,14 @@ html/
     privacy/index.html    # Privacy del prodotto (diversa da /privacy/, che copre il sito)
     termini/index.html    # Condizioni d'uso del prodotto
     assets/
-      goldenhour-symbol.png
-      logo_with_tagline.png
       luce-demo.mp4         # Video dell'annuncio (H.264 + AAC, faststart, ~3 MB)
       luce-demo-poster.jpg  # Primo fotogramma, mostrato prima che il video parta
   luce-landing/
     index.html            # Landing degli annunci (di Simone): CSS e JS inline, Archivo + Instrument Serif da /assets/fonts.css
-  cezanne/                # Assistente clienti: index.html, styles.css, assets/ (solo i loghi)
+  cezanne/                # Assistente clienti: index.html, styles.css
   didattica/              # Didattica AI: index.html, styles.css
-    assets/               # Loghi + tre schermate JPEG dell'app vera (solido-di-rotazione, superfici-sezioni, gusci-cilindrici)
-  workshop/               # Workshop: index.html, styles.css, assets/ (solo i loghi)
+    assets/               # Tre schermate JPEG dell'app vera (solido-di-rotazione, superfici-sezioni, gusci-cilindrici)
+  workshop/               # Workshop: index.html, styles.css
 
 nginx.conf                # Nginx routing: / → main, /aurora/ e /luce/ → prodotti, 301 legacy e da /cezanne, /didattica, /workshop senza slash
 docker-compose.yml        # Traefik labels for goldenhourai.it
