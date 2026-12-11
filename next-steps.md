@@ -1,13 +1,12 @@
 # Next steps
 
-_Ultimo aggiornamento: 2026-12-11 (fase giorno: staging su gn1, Calendly a due clic su Atelier)_
+_Ultimo aggiornamento: 2026-12-11 (fase giorno: staging su gn1, Calendly a due clic su Atelier, 404 con tutti i prodotti, piano «Loghi leggeri»)_
 
 ## Pronti per la notte
+- [pronto] P3 · Loghi leggeri: file ridotti in `html/assets/` (una copia sola per tutto il sito, nomi nuovi per la cache), via le copie nelle sotto-landing → docs/plans/2026-12-11-loghi-leggeri.md
 
 ## Da approfondire (giorno)
-- [idea] P3 · La 404 elenca Aurora, Atelier e Luce come pulsanti, ma non Cezànne, Didattica AI e Workshop (il piano chiedeva solo le chiavi di `applyConfig`)
-- [idea] P3 · Loghi molto pesanti: `logo_with_tagline.png` (1,4 MB, 2816×2816) e `goldenhour-symbol.png` (0,7 MB) si mostrano a 120 e 26 px, e ogni sotto-landing ne ha una copia sua. Versioni ridotte (con nome nuovo, la cache è `immutable`) alleggerirebbero ogni pagina
-- [idea] P3 · `/luce/` non parla di agenzie di marketing: la ricerca «AI per agenzie di marketing» del piano SEO non è entrata in title e description, perché la pagina non lo dice. Se è il pubblico giusto, va prima nel testo della pagina
+- [idea] P3 · In `config.js` `urlAurora` e `urlAtelier` sono `/aurora` e `/atelier`, senza slash: ogni link del sito verso quelle pagine passa da un 301 prima di arrivare (le altre chiavi hanno lo slash)
 - [idea] P3 · Articoli o blog per farsi trovare su ricerche più ampie (AI per PMI, scuola, profumerie…)
 
 ## Bloccati
@@ -21,6 +20,8 @@ _Ultimo aggiornamento: 2026-12-11 (fase giorno: staging su gn1, Calendly a due c
 ## In corso
 
 ## Fatti (recenti)
+- [fatto] 2026-12-11 · La 404 ha i pulsanti di tutti i prodotti (aggiunti Cezànne, Didattica AI e Workshop, nell'ordine del footer): fatto in fase giorno su master, sullo staging, deploy da fare
+- [fatto] 2026-12-11 · Deciso con Mattia: `/luce/` resta per le PMI in generale; l'annuncio per agenzie (`/luce-landing/`) è una campagna mirata. Niente da cambiare
 - [fatto] 2026-12-11 · Atelier carica Calendly solo al clic, come le altre pagine (blocco copiato da `/cezanne/`; via il vecchio URL Calendly personale): fatto in fase giorno su master, sullo staging, deploy da fare
 - [fatto] 2026-12-11 · Staging su https://staging.goldenhourai.it (master, noindex, clone a parte su gn1): vedi «Staging» in CLAUDE.md
 - [fatto] 2026-12-04 · SEO del sito (title, description, canonical, Open Graph con immagini, dati strutturati, 301 da index.html, router www, luce-landing noindex, font e titoli) → branch night/seo, unito e pushato, deploy da fare (cambiano `nginx.conf` e `docker-compose.yml`: serve `docker compose up -d --force-recreate`, e **prima** il record DNS `www`). Report: docs/night-reports/2026-12-04.md
