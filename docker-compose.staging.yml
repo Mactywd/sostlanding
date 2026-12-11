@@ -1,0 +1,41 @@
+# Staging: https://staging.goldenhourai.it, per vedere master prima del deploy.
+# Gira su gn1 in /home/gh/sites/ghlanding-staging, un clone a parte: la produzione
+# (/home/gh/sites/ghlanding, container goldenhourai) non viene toccata.
+# Il DNS e' il jolly *.goldenhourai.it su Cloudflare: non serve un record nuovo.
+# Aperto a chi ha il link, ma noindex: X-Robots-Tag su ogni risposta, cosi' Google
+# non lo indicizza anche se robots.txt e sitemap sono quelli della produzione.
+# Aggiornarlo: git pull, poi
+#   docker compose -f docker-compose.staging.yml up -d --force-recreate
+# (sempre --force-recreate: nginx.conf e' un bind mount su file singolo, vedi
+# «Due trappole» in CLAUDE.md).
+name: ghlanding-staging
+
+services:
+  web:
+    image: nginx:alpine
+    container_name: goldenhourai-staging
+    restart: unless-stopped
+    volumes:
+      - ./html:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    # Niente mount dei log: restano nel json-file di Docker, con un tetto.
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    networks:
+      - traefik-public
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.goldenhourai-staging.rule=Host(`staging.goldenhourai.it`)"
+      - "traefik.http.routers.goldenhourai-staging.entrypoints=websecure"
+      - "traefik.http.routers.goldenhourai-staging.tls=true"
+      - "traefik.http.routers.goldenhourai-staging.tls.certresolver=letsencrypt"
+      - "traefik.http.routers.goldenhourai-staging.middlewares=goldenhourai-staging-noindex"
+      - "traefik.http.middlewares.goldenhourai-staging-noindex.headers.customresponseheaders.X-Robots-Tag=noindex, nofollow"
+      - "traefik.http.services.goldenhourai-staging.loadbalancer.server.port=80"
+
+networks:
+  traefik-public:
+    external: true

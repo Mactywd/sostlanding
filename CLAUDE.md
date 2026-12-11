@@ -59,6 +59,7 @@ html/
 
 nginx.conf                # Nginx routing: / → main, /aurora/ e /luce/ → prodotti, 301 legacy e da /cezanne, /didattica, /workshop senza slash
 docker-compose.yml        # Traefik labels for goldenhourai.it
+docker-compose.staging.yml # Staging su staging.goldenhourai.it (vedi «Staging»)
 template.html             # Scheletro per nuove sotto-landing. Fuori da html/: non va servito
 scripts/rotate-logs.sh    # Rotazione log a 30 giorni, da cron sull'host
 scripts/fetch-fonts.py    # Genera assets/fonts.css (vedi «Terze parti»: non rieseguirlo dentro html/assets)
@@ -155,6 +156,16 @@ ssh gn1 'docker exec goldenhourai nginx -t && docker exec goldenhourai nginx -s 
 # 3-bis. Solo se hai toccato nginx.conf o docker-compose.yml (vedi trappola 1)
 ssh gn1 'cd /home/gh/sites/ghlanding && docker compose up -d --force-recreate'
 ```
+
+### Staging
+
+`https://staging.goldenhourai.it` mostra `master` prima del deploy (dal 2026-12-11). Gira su gn1 in `/home/gh/sites/ghlanding-staging`, un clone a parte con `docker-compose.staging.yml` (container `goldenhourai-staging`): la produzione non si tocca. Il DNS è il jolly `*.goldenhourai.it` di Cloudflare. È aperto a chi ha il link ma `noindex` (header `X-Robots-Tag` da Traefik). Per aggiornarlo:
+
+```bash
+ssh gn1 'cd /home/gh/sites/ghlanding-staging && git pull --ff-only origin master && docker compose -f docker-compose.staging.yml up -d --force-recreate'
+```
+
+Il redirect `www` e i log su file esistono solo in produzione.
 
 `docker-compose.yml` contiene anche le etichette di Traefik, compreso il router `goldenhourai-www` (redirect `www` → dominio principale, vedi «SEO»): anche cambiando solo quel file serve il passo 3-bis, perché `up -d` senza `--force-recreate` non rilegge le etichette di un container che risulta «Running».
 
