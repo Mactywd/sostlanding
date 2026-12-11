@@ -27,8 +27,12 @@ html/
   sitemap.xml             # Dieci URL scritti a mano: aggiornare <lastmod> a mano
   shared.css              # Design system condiviso (token, navbar, footer, pulsanti)
   assets/
-    logo.png              # GoldenHour logo (square)
-    logo_tagline.png      # Logo with tagline
+    logo-tagline-400.png  # Logo con payoff: hero della main e delle sotto-landing (generato da scripts/make-logos.py)
+    symbol-80.png         # Simbolo: footer delle sotto-landing (idem)
+    logo-96.png           # Logo quadrato: footer della main (idem)
+    logo-512.png          # Logo quadrato: "logo" del JSON-LD Organization (idem)
+    logo.png              # Sorgente 2816 px del logo quadrato, non più usata dalle pagine (può essere linkata da fuori: non cancellare)
+    logo_tagline.png      # Sorgente 2816 px del logo con payoff, idem
     config.js             # Configurazione centralizzata (email, URL, link social)
     og/                   # Immagini Open Graph 1200x630, una per pagina (generate da scripts/make-og.sh)
   aurora/
@@ -60,6 +64,8 @@ scripts/rotate-logs.sh    # Rotazione log a 30 giorni, da cron sull'host
 scripts/fetch-fonts.py    # Genera assets/fonts.css (vedi «Terze parti»: non rieseguirlo dentro html/assets)
 scripts/luce-landing-candidature.gs  # Copia versionata dello script Apps Script delle candidature (gira su Google, non qui)
 scripts/make-og.sh        # Rigenera html/assets/og/*.jpg da scripts/og/template.html (chromium headless + ffmpeg)
+scripts/make-logos.py     # Rigenera i loghi ridotti in html/assets/ (Pillow: python3 -I scripts/make-logos.py); nomi nuovi se cambiano
+scripts/logos/            # Sorgente del simbolo (1122 px), fuori da html/: non va servita
 logs/                     # Log di nginx sul server (gitignored, creata dal bind mount)
 ```
 

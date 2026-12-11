@@ -1,12 +1,11 @@
 # Next steps
 
-_Ultimo aggiornamento: 2026-12-11 (fase notte: «Loghi leggeri» fatto, unito, pushato e sullo staging)_
+_Ultimo aggiornamento: 2026-12-11 (fase giorno: completata la «File structure» di CLAUDE.md dopo «Loghi leggeri»)_
 
 ## Pronti per la notte
 
 ## Da approfondire (giorno)
 - [idea] P3 · Articoli o blog per farsi trovare su ricerche più ampie (AI per PMI, scuola, profumerie…)
-- [tbd] P3 · Completare la «File structure» di `CLAUDE.md` con i loghi nuovi (`logo-tagline-400.png`, `symbol-80.png`, `logo-96.png`, `logo-512.png`), `scripts/make-logos.py` e `scripts/logos/`: la notte ha tolto le righe delle copie cancellate, ma le aggiunte sono state rifiutate dai permessi della sessione. Testo pronto nel report 2026-12-11. TBD: lo fa Mattia o una sessione giorno
 
 ## Bloccati
 - [bloccato] P3 · Nuovo nome di Cezànne: rinominare scheda, footer, pagina e `config.js`, con un 301 da `/cezanne/` al percorso nuovo — attende: il nome definitivo da Mattia. Va fatto dopo il piano «tutti i prodotti»
