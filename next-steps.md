@@ -1,17 +1,15 @@
 # Next steps
 
-_Ultimo aggiornamento: 2026-12-14 (fase giorno: correzioni dalla revisione di Mattia, Didattica AI diventa OnOff; prima, spostate dal backlog di Luce due voci: il video di `/luce/` e gli avvisi di candidatura finti)_
+_Ultimo aggiornamento: 2026-12-14 (deploy in produzione di `44c7ff6`, voce chiusa; prima, orchestrator: chiusa la voce delle schermate di OnOff, vanno bene quelle di ora; prima, fase giorno: correzioni dalla revisione di Mattia, Didattica AI diventa OnOff; prima, spostate dal backlog di Luce due voci: il video di `/luce/` e gli avvisi di candidatura finti)_
 
 ## Pronti per la notte
 
 ## Da approfondire (giorno)
-- [idea] P3 · Schermate nuove di OnOff: quelle in `html/onoff/assets/` vengono dalla versione prima del tutor (nella tela si vedono ancora «Chiedi al tutor» e «← tutte le animazioni»). Servono schermate della pagina `#/onoff` con una conversazione vera: con nomi nuovi, perché la cache dei media è `immutable`
 
 ## Bloccati
-- [bloccato] P1 · Deploy in produzione di quanto è sullo staging (prodotti, SEO, loghi leggeri, link con lo slash, 404, Calendly di Atelier). Cambiano `nginx.conf` e `docker-compose.yml`: serve `docker compose up -d --force-recreate` (vedi «Deploying» in CLAUDE.md) — attende: la revisione del sito di Mattia sullo staging, con l'elenco delle correzioni, poi la revisione di Simone. Il deploy lo fa Mattia
 
 ## Da fare a mano (solo Mattia)
-- Revisione del sito su https://staging.goldenhourai.it: la prima (2026-12-14) è fatta e corretta su master; resta da guardare il risultato, poi la revisione di Simone
+- Revisione di Simone: il sito è andato in produzione il 2026-12-14 col via di Mattia senza aspettarla; se Simone ha correzioni, si fanno su master e si rideploya
 - Dopo il deploy: inviare la sitemap in Search Console (dominio già verificato), controllare l'indicizzazione e provare le pagine con il Rich Results Test
 - Bing Webmaster Tools: verificare il dominio (si può importare da Search Console) e inviare la sitemap dopo il deploy
 - Scheda Google Business per le ricerche locali (Siena), con nome, zona e contatti uguali a quelli del sito
@@ -24,6 +22,8 @@ _Ultimo aggiornamento: 2026-12-14 (fase giorno: correzioni dalla revisione di Ma
 ## In corso
 
 ## Fatti (recenti)
+- [fatto] 2026-12-14 · Deploy in produzione di quanto era sullo staging (`44c7ff6`: prodotti, OnOff, SEO, loghi leggeri, link con lo slash, 404, Calendly di Atelier, video di Luce, correzioni della revisione di Mattia), col via di Mattia. Su gn1 `git pull` da `6f4003a` e `docker compose up -d --force-recreate`; inode di `nginx.conf` allineato. Verificato in produzione: le dieci pagine e la luce-landing rispondono 200 e coincidono con master (a parte le email offuscate da Cloudflare), sitemap tutta 200, 404 vera, 301 senza slash, da `/index.html`, `/sostituzioni/`, `/gos/` e da `www`, video con `Range` (206), solo il nostro host al caricamento, Calendly di Atelier al clic
+- [fatto] 2026-12-14 · Schermate di OnOff in `html/onoff/assets/`: vanno bene quelle di ora, anche se vengono dalla versione prima del tutor. Niente da cambiare (Mattia)
 - [fatto] 2026-12-14 · Il video di `/luce/` è quello di presentazione di Simone (`Luce_video_portfolio_v3`, quadrato, 900 px, 2,6 MB) al posto del video verticale dell'annuncio: i video del lancio e degli annunci sono quelli del pilota (Mattia). Cornice quadrata invece del telefono; sullo staging, deploy da fare
 - [fatto] 2026-12-14 · Correzioni dalla revisione di Mattia, fatte in fase giorno su master, pushate e sullo staging (deploy da fare: cambia `nginx.conf`):
   - logo dell'hero più grande su tutte le pagine (`logo-tagline-640.png`, ritagliato sul disegno);
