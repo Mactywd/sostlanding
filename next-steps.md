@@ -30,6 +30,7 @@ _Ultimo aggiornamento: 2026-12-14 (fase giorno: correzioni dalla revisione di Ma
   - Didattica AI diventa **OnOff** a `/onoff/` (cartella, `config.js`, footer, 404, sitemap, immagine OG, `nginx.conf`, `stamp-assets.sh`), con la pagina riscritta attorno al tutor e il pulsante «Apri OnOff» verso l'app; sulla main lo screenshot è diventato uno specchietto HTML della chat;
   - Aurora: testo della scheda sulla main, titoletto «Nel video · Generazione delle sostituzioni», classi prime e generatore semplificati, «Logica su misura» generica per i tre moduli;
   - Workshop: prima, durante e dopo il workshop;
+  - OnOff, rifinitura: via il commento tappa per tappa, «Generata, non riletta» e l'elenco delle venti animazioni (si dice che OnOff ne genera di ogni tipo)
   - Luce: «Cosa fa Luce», knowledge base senza Notion, via «Di serie le letture…», via il questionario: i contatti con Calendly in fondo, come le altre pagine
 - [fatto] 2026-12-14 · Record DNS `www` su Cloudflare (risolve; risponde 404 finché il deploy non porta il router `goldenhourai-www`) e dominio verificato in Search Console (Mattia)
 - [fatto] 2026-12-14 · Verificato: tutti i branch notturni (`night/landing-luce`, `night/prodotti-sito`, `night/seo`, `night/loghi-leggeri`) sono uniti in master; il worktree `night/luce-landing` non esiste più
