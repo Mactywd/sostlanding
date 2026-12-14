@@ -12,7 +12,7 @@
   <link rel="preload" href="/assets/fonts.css?v=6d4bf372" as="style"/>
   <link href="/assets/fonts.css?v=6d4bf372" rel="stylesheet"/>
 
-  <link rel="stylesheet" href="/shared.css?v=bb3128e3"/>
+  <link rel="stylesheet" href="/shared.css?v=4e603270"/>
   <style>
     .notfound {
       min-height: 60vh;
@@ -66,7 +66,7 @@
         <a href="/" class="btn btn-primary btn-sm">Home</a>
         <a href="/cezanne/" class="btn btn-ghost btn-sm" data-config="cezanne">Cezànne</a>
         <a href="/aurora/" class="btn btn-ghost btn-sm" data-config="aurora">Aurora</a>
-        <a href="/didattica/" class="btn btn-ghost btn-sm" data-config="didattica">Didattica AI</a>
+        <a href="/onoff/" class="btn btn-ghost btn-sm" data-config="onoff">OnOff</a>
         <a href="/atelier/" class="btn btn-ghost btn-sm" data-config="atelier">Atelier</a>
         <a href="/luce/" class="btn btn-ghost btn-sm" data-config="luce">Luce</a>
         <a href="/workshop/" class="btn btn-ghost btn-sm" data-config="workshops">Workshop</a>
@@ -80,7 +80,7 @@
     (function () {
       const cfg = window.SITE_CONFIG;
       if (cfg) {
-        const links = { aurora: 'urlAurora', atelier: 'urlAtelier', luce: 'urlLuce', cezanne: 'urlCezanne', didattica: 'urlDidattica', workshops: 'workshopsUrl' };
+        const links = { aurora: 'urlAurora', atelier: 'urlAtelier', luce: 'urlLuce', cezanne: 'urlCezanne', onoff: 'urlOnoff', onoffApp: 'urlOnoffApp', workshops: 'workshopsUrl' };
         Object.keys(links).forEach(name => {
           const url = cfg[links[name]];
           if (!url || url === '#') return;

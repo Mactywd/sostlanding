@@ -54,7 +54,7 @@
   <link rel="preload" href="/assets/fonts.css?v=6d4bf372" as="style"/>
   <link href="/assets/fonts.css?v=6d4bf372" rel="stylesheet"/>
 
-  <link rel="stylesheet" href="/shared.css?v=bb3128e3"/>
+  <link rel="stylesheet" href="/shared.css?v=4e603270"/>
   <link rel="stylesheet" href="styles.css?v=55e34710"/>
 </head>
 <body>
@@ -281,7 +281,7 @@
     (function() {
       const cfg = window.SITE_CONFIG;
       if (!cfg) return;
-      const links = { sainet: 'sainetUrl', workshops: 'workshopsUrl', aurora: 'urlAurora', atelier: 'urlAtelier', privacy: 'urlPrivacy', luce: 'urlLuce', lucePrivacy: 'urlLucePrivacy', luceTermini: 'urlLuceTermini', cezanne: 'urlCezanne', didattica: 'urlDidattica' };
+      const links = { sainet: 'sainetUrl', workshops: 'workshopsUrl', aurora: 'urlAurora', atelier: 'urlAtelier', privacy: 'urlPrivacy', luce: 'urlLuce', lucePrivacy: 'urlLucePrivacy', luceTermini: 'urlLuceTermini', cezanne: 'urlCezanne', onoff: 'urlOnoff', onoffApp: 'urlOnoffApp' };
       Object.keys(links).forEach(name => {
         const url = cfg[links[name]];
         if (!url || url === '#') return;

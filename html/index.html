@@ -241,14 +241,13 @@
 
   /* ---------- HERO LOGO ---------- */
   .hero-logo {
-    width: 200px;
-    height: 200px;
-    margin: 0 auto 12px;
+    width: 320px;
+    margin: 0 auto 20px;
     flex-shrink: 0;
   }
-  .hero-logo img { width: 100%; height: 100%; object-fit: contain; }
+  .hero-logo img { display: block; width: 100%; height: auto; }
   @media (max-width: 720px) {
-    .hero-logo { width: 140px; height: 140px; margin-bottom: 8px; }
+    .hero-logo { width: 240px; margin-bottom: 14px; }
   }
 
   /* ---------- HERO ---------- */
@@ -688,8 +687,14 @@
   /* Fragrance reveal card (Atelier) */
   .frag-reveal { display: flex; flex-direction: column; gap: 14px; }
 
-  /* Schermata vera dentro uno specchietto (Didattica AI) */
-  .pv-shot img { width: 100%; height: auto; border-radius: var(--r-md); border: 1px solid var(--line); }
+  /* Schede della chat di OnOff (replica di .onoff-scheda nell'app) */
+  .oo-schede { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+  .oo-scheda { display: flex; flex-direction: column; gap: 3px; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--cream-2); }
+  .oo-scheda.attiva { border-color: var(--forest); }
+  .oo-scheda .t { font-size: 13.5px; font-weight: 600; color: var(--ink); }
+  .oo-scheda .n { font-size: 12.5px; color: var(--ink-2); }
+  .oo-scheda .s { font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--forest); margin-top: 2px; }
+  .oo-scheda .s.attesa { letter-spacing: 0.04em; text-transform: none; color: var(--ink-3); }
   .frag-name { font-family: 'Playfair Display', Georgia, serif; font-size: 22px; font-style: italic; color: var(--ink); letter-spacing: -0.01em; }
   .frag-layers { display: flex; flex-direction: column; gap: 6px; }
   .frag-layer { display: flex; gap: 12px; align-items: flex-start; font-size: 12.5px; padding: 9px 12px; border-radius: 8px; background: var(--cream-2); }
@@ -919,7 +924,7 @@
   <div class="wrap hero-grid">
     <div class="hero-text">
       <div class="hero-logo">
-        <img src="/assets/logo-tagline-400.png" width="200" height="200" alt="Golden Hour AI, logo con il payoff"/>
+        <img src="/assets/logo-tagline-640.png" width="320" height="199" alt="Golden Hour AI, logo con il payoff"/>
       </div>
       <span class="hero-eyebrow" id="heroEyebrow" data-i18n-html="hero.eyebrow"><span class="dot"></span>AI per le PMI · Siena, Toscana</span>
       <h1 class="hero-title" id="heroTitle" data-i18n-html="hero.title">
@@ -1043,7 +1048,7 @@
       <div class="product-text">
         <div class="product-vertical"><span class="sq"></span><span data-i18n="products.p2.vertical">Education</span></div>
         <h3 data-i18n="products.p2.name">Aurora</h3>
-        <p class="lede" data-i18n="products.p2.lede">Il gestionale per la vicepresidenza, in tre moduli. Le sostituzioni: assenze e gite in un posto solo e il piano della giornata generato con le regole della scuola. Le classi prime: dalle domande di iscrizione alla composizione delle classi. Il generatore d'orario: l'orario del nuovo anno, con i vincoli di docenti, classi e aule.</p>
+        <p class="lede" data-i18n="products.p2.lede">Il gestionale unico per le scuole. Gestisce in autonomia le sostituzioni dei docenti con la logica del vostro istituto, forma classi prime bilanciate secondo i criteri che sceglie la scuola e genera l'orario del nuovo anno rispettando i vincoli di docenti, classi e aule.</p>
         <div class="metric-row">
           <div class="metric"><div class="v">1h+ <small>→ 5min</small></div><div class="l" data-i18n="products.p2.m1">RISPARMIATE OGNI MATTINA</div></div>
           <div class="metric"><div class="v">&lt;10<small>sec</small></div><div class="l" data-i18n="products.p2.m2">PER GENERARE IL PIANO</div></div>
@@ -1118,26 +1123,44 @@
       </div>
     </div>
 
-    <!-- Didattica AI: animazioni di matematica per scuole e docenti. Niente
-         metriche. L'immagine e' una schermata vera dell'app, servita da noi. -->
+    <!-- OnOff (fino al 2026-12 «Didattica AI»): il tutor di matematica con le
+         animazioni. Niente metriche. Lo specchietto replica la chat vera
+         (etichette di src/onoff/ChatOnOff.tsx nel repo didatticaai). -->
     <div class="product">
       <div class="product-text">
         <div class="product-vertical"><span class="sq"></span><span data-i18n="products.p5.vertical">Education</span></div>
-        <h3>Didattica AI</h3>
-        <p class="lede" data-i18n="products.p5.lede">Animazioni interattive di matematica per scuole e docenti. Ogni argomento è un percorso a tappe, con una spiegazione breve, la formula, i controlli per cambiare i valori e una scena 3D da manipolare. Alla fine, esercizi con la soluzione svolta.</p>
-        <a href="/didattica/" class="btn-gold btn-to-product" data-config="didattica" style="margin-top:16px;display:inline-flex;width:fit-content">
-          <span data-i18n="products.p5.cta">Scopri Didattica AI</span>
+        <h3>OnOff</h3>
+        <p class="lede" data-i18n="products.p5.lede">Il tutor di matematica per studenti e docenti. In chat spiega gli argomenti aprendo le animazioni interattive alla tappa giusta, risponde alle domande e, quando un argomento manca, crea un'animazione nuova.</p>
+        <a href="/onoff/" class="btn-gold btn-to-product" data-config="onoff" style="margin-top:16px;display:inline-flex;width:fit-content">
+          <span data-i18n="products.p5.cta">Scopri OnOff</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
         </a>
       </div>
 
       <div class="product-visual">
-        <div class="pv pv-shot">
+        <!-- Specchietto: resta in italiano anche con lingua EN attiva e non
+             prende data-i18n, come gli altri .pv. -->
+        <div class="pv">
           <div class="pv-head">
-            <span class="title">Didattica AI · Solidi di rotazione</span>
-            <span class="tag">Tappa 4 di 6</span>
+            <span class="title">OnOff · Chiedi a OnOff</span>
+            <span class="tag">Tutor</span>
           </div>
-          <img src="/didattica/assets/solido-di-rotazione.jpg" width="1280" height="800" loading="lazy" alt="Schermata di Didattica AI: la tappa «Una fetta sola» dell'animazione sui solidi di rotazione, con spiegazione, formula, solido in 3D e controlli."/>
+          <div class="chat">
+            <div class="bubble guest">Domani spiego i solidi di rotazione in quinta. Mi serve anche un esempio sul paraboloide.<span class="meta">Docente</span></div>
+            <div class="bubble ai">Per cominciare ti apro la tappa con una fetta sola: si vede da dove viene l'integrale. Il paraboloide nel catalogo non c'è, te lo preparo: ci vogliono alcuni minuti.<span class="meta">OnOff</span></div>
+          </div>
+          <div class="oo-schede">
+            <div class="oo-scheda attiva">
+              <span class="t">Solidi di rotazione attorno all'asse x</span>
+              <span class="n">La tappa «Una fetta sola»</span>
+              <span class="s">Nella tela</span>
+            </div>
+            <div class="oo-scheda">
+              <span class="t">Il volume del paraboloide</span>
+              <span class="n">Una fetta alla volta, fino all'integrale</span>
+              <span class="s attesa">⏳ In preparazione…</span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -1296,7 +1319,7 @@
         <ul>
           <li><a href="/cezanne/" data-i18n="foot.cezanne" data-config="cezanne">Cezànne · Assistente clienti</a></li>
           <li><a href="/aurora/" data-i18n="foot.aurora" data-config="aurora">Aurora · Education</a></li>
-          <li><a href="/didattica/" data-i18n="foot.didattica" data-config="didattica">Didattica AI · Education</a></li>
+          <li><a href="/onoff/" data-i18n="foot.onoff" data-config="onoff">OnOff · Education</a></li>
           <li><a href="/atelier/" data-i18n="foot.atelier" data-config="atelier">Atelier · Luxury &amp; Retail</a></li>
           <li><a href="/luce/" data-i18n="foot.luce" data-config="luce">Luce</a></li>
           <li><a href="/workshop/" data-i18n="foot.workshops" data-config="workshops">Workshop</a></li>
@@ -1395,7 +1418,7 @@
       "products.p1.cta": "Scopri Cezànne",
       "products.p2.vertical": "Education",
       "products.p2.name": "Aurora",
-      "products.p2.lede": "Il gestionale per la vicepresidenza, in tre moduli. Le sostituzioni: assenze e gite in un posto solo e il piano della giornata generato con le regole della scuola. Le classi prime: dalle domande di iscrizione alla composizione delle classi. Il generatore d'orario: l'orario del nuovo anno, con i vincoli di docenti, classi e aule.",
+      "products.p2.lede": "Il gestionale unico per le scuole. Gestisce in autonomia le sostituzioni dei docenti con la logica del vostro istituto, forma classi prime bilanciate secondo i criteri che sceglie la scuola e genera l'orario del nuovo anno rispettando i vincoli di docenti, classi e aule.",
       "products.p2.m1": "RISPARMIATE OGNI MATTINA",
       "products.p2.m2": "PER GENERARE IL PIANO",
       "products.p2.quote": "Prima stavamo 2 ore al giorno sulle tabelle Excel per cercare i sostituti. Ora apriamo Aurora, vediamo le proposte e le pubblichiamo, fine.",
@@ -1409,8 +1432,8 @@
       "products.p3.cta": "Scopri Atelier",
 
       "products.p5.vertical": "Education",
-      "products.p5.lede": "Animazioni interattive di matematica per scuole e docenti. Ogni argomento è un percorso a tappe, con una spiegazione breve, la formula, i controlli per cambiare i valori e una scena 3D da manipolare. Alla fine, esercizi con la soluzione svolta.",
-      "products.p5.cta": "Scopri Didattica AI",
+      "products.p5.lede": "Il tutor di matematica per studenti e docenti. In chat spiega gli argomenti aprendo le animazioni interattive alla tappa giusta, risponde alle domande e, quando un argomento manca, crea un'animazione nuova.",
+      "products.p5.cta": "Scopri OnOff",
 
       "products.p4.vertical": "Assistente AI",
       "products.p4.name": "Luce",
@@ -1418,7 +1441,7 @@
       "products.p4.cta": "Scopri Luce",
 
       "foot.cezanne": "Cezànne · Assistente clienti",
-      "foot.didattica": "Didattica AI · Education",
+      "foot.onoff": "OnOff · Education",
       "foot.atelier": "Atelier · Luxury & Retail",
       "foot.luce": "Luce",
 
@@ -1496,7 +1519,7 @@
       "products.p1.cta": "Discover Cezànne",
       "products.p2.vertical": "Education",
       "products.p2.name": "Aurora",
-      "products.p2.lede": "School management software for the deputy head's office, in three modules. Substitutions: absences and school trips in one place, and the day's cover plan generated with the school's own rules. First-year classes: from enrolment applications to the composition of the classes. Timetable generator: next year's timetable, built around the constraints of teachers, classes and rooms.",
+      "products.p2.lede": "One management system for schools. It handles teacher substitutions on its own, following your school's logic, builds balanced first-year classes on the criteria the school chooses, and generates next year's timetable within the constraints of teachers, classes and rooms.",
       "products.p2.m1": "SAVED EVERY MORNING",
       "products.p2.m2": "TO GENERATE THE PLAN",
       "products.p2.quote": "We used to spend two hours a day on Excel spreadsheets looking for substitute teachers. Now we open Aurora, look at the proposals and publish them, done.",
@@ -1510,8 +1533,8 @@
       "products.p3.cta": "Discover Atelier",
 
       "products.p5.vertical": "Education",
-      "products.p5.lede": "Interactive maths animations for schools and teachers. Each topic is a step-by-step path, with a short explanation, the formula, controls to change the values and a 3D scene to manipulate. At the end, exercises with worked solutions.",
-      "products.p5.cta": "Discover Didattica AI",
+      "products.p5.lede": "A maths tutor for students and teachers. In the chat it explains topics by opening interactive animations at the right step, answers questions and, when a topic is missing, creates a new animation.",
+      "products.p5.cta": "Discover OnOff",
 
       "products.p4.vertical": "AI assistant",
       "products.p4.name": "Luce",
@@ -1519,7 +1542,7 @@
       "products.p4.cta": "Discover Luce",
 
       "foot.cezanne": "Cezànne · Customer assistant",
-      "foot.didattica": "Didattica AI · Education",
+      "foot.onoff": "OnOff · Education",
       "foot.atelier": "Atelier · Luxury & Retail",
       "foot.luce": "Luce",
 
@@ -1617,7 +1640,7 @@
     const cfg = window.SITE_CONFIG;
     if (!cfg) return;
     // Link: data-config="<nome>" -> chiave URL in SITE_CONFIG.
-    const links = { sainet: 'sainetUrl', workshops: 'workshopsUrl', aurora: 'urlAurora', atelier: 'urlAtelier', privacy: 'urlPrivacy', luce: 'urlLuce', lucePrivacy: 'urlLucePrivacy', luceTermini: 'urlLuceTermini', cezanne: 'urlCezanne', didattica: 'urlDidattica' };
+    const links = { sainet: 'sainetUrl', workshops: 'workshopsUrl', aurora: 'urlAurora', atelier: 'urlAtelier', privacy: 'urlPrivacy', luce: 'urlLuce', lucePrivacy: 'urlLucePrivacy', luceTermini: 'urlLuceTermini', cezanne: 'urlCezanne', onoff: 'urlOnoff', onoffApp: 'urlOnoffApp' };
     Object.keys(links).forEach(name => {
       const url = cfg[links[name]];
       // '#' e' il segnaposto di un URL non ancora deciso: meglio lasciare

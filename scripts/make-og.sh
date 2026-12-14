@@ -37,7 +37,7 @@ render aurora       green "Gestionale per le scuole" "Aurora"          "Sostituz
 render atelier      green "Luxury & Retail"          "Atelier"         "Dal racconto del cliente a un profilo olfattivo personalizzato."
 render luce         luce  "Assistente AI in Slack"   "Luce"            "Risponde nei canali, prepara report e file, per le PMI."
 render cezanne      green "Assistente clienti"       "Cezànne"         "La chat sul sito che risponde dai contenuti approvati."
-render didattica    green "Per scuole e docenti"     "Didattica AI"    "Animazioni interattive di matematica, a tappe e in 3D."
+render onoff        green "Per studenti e docenti"   "OnOff"           "Il tutor di matematica che spiega con le animazioni."
 render workshop     green "Education"                "Workshop"        "L'intelligenza artificiale in azienda, per dirigenza e staff."
 render privacy      gold  "Golden Hour AI"           "Privacy"         "Che dati raccoglie il sito e cosa succede quando ci scrivi."
 render luce-privacy luce  "Luce"                     "Privacy"         "Quali dati tratta Luce, chi li elabora e per quanto tempo."

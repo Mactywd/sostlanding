@@ -1,4 +1,4 @@
-/* Didattica AI · stili specifici della pagina.
+/* OnOff (ex Didattica AI) · stili specifici della pagina.
    Il design system condiviso (variabili, reset, navbar, footer, bottoni) e' in ../shared.css.
    Le sezioni comuni (hero, funzioni, passi, contatti) ricalcano aurora/styles.css. */
 
@@ -52,6 +52,105 @@
   background: #0d1117;
 }
 .shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+
+/* ---------- Hero: lo specchietto di OnOff ----------
+   Chat a sinistra e tela a destra, come la pagina vera (#/onoff) sul
+   computer. La tela mostra una schermata vera; la chat e' HTML con le
+   etichette dell'app. Sotto i 760 px la chat va sopra la tela. */
+.oo-demo {
+  display: grid;
+  grid-template-columns: minmax(250px, 0.9fr) 2fr;
+  text-align: left;
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  background: var(--card);
+}
+.oo-chat {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--border);
+  min-width: 0;
+}
+.oo-chat-head, .oo-tela-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+.oo-chat-head strong { font-size: 15px; color: var(--text); }
+.oo-chat-head span, .oo-tela-head b {
+  font-weight: 500;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 3px 8px;
+  white-space: nowrap;
+}
+.oo-tela-head span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.oo-bubbles {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+}
+.oo-bubble {
+  font-size: 13px;
+  line-height: 1.5;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: var(--bg-alt);
+  max-width: 94%;
+}
+.oo-bubble.me {
+  align-self: flex-end;
+  background: var(--green-light);
+  border: 1px solid color-mix(in oklab, var(--green) 18%, transparent);
+}
+[data-theme="dark"] .oo-bubble.me {
+  background: color-mix(in oklab, var(--gold-soft) 12%, transparent);
+  border-color: color-mix(in oklab, var(--gold-soft) 25%, transparent);
+}
+.oo-scheda {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card);
+}
+.oo-scheda.attiva { border-color: var(--primary); }
+.oo-scheda .t { font-size: 13px; font-weight: 600; }
+.oo-scheda .n { font-size: 12px; color: var(--text-muted); line-height: 1.45; }
+.oo-scheda .s { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--primary); margin-top: 2px; }
+.oo-input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 14px 14px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+.oo-input span {
+  flex: 1;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 10px;
+}
+.oo-input b { font-weight: 600; color: var(--primary); }
+.oo-tela { display: flex; flex-direction: column; min-width: 0; background: #0d1117; }
+.oo-tela-head { background: var(--card); }
+.oo-tela img { display: block; width: 100%; height: auto; flex: 1; object-fit: cover; }
+@media (max-width: 760px) {
+  .oo-demo { grid-template-columns: 1fr; }
+  .oo-chat { border-right: 0; border-bottom: 1px solid var(--border); }
+}
 
 /* ---------- Funzioni ---------- */
 .features { background: var(--bg); }

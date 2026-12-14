@@ -20,19 +20,24 @@ ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "html" / "assets"
 SOURCES = ROOT / "scripts" / "logos"
 
-# (file nuovo, sorgente, larghezza in px)
+# (file nuovo, sorgente, larghezza in px, ritaglio del bordo trasparente)
 LOGHI = [
-    ("logo-tagline-400.png", ASSETS / "logo_tagline.png", 400),  # hero: 200 px main, 120 px sotto-landing
-    ("symbol-80.png", SOURCES / "goldenhour-symbol.png", 80),  # footer sotto-landing: 26 px
-    ("logo-96.png", ASSETS / "logo.png", 96),  # footer main: 36 px
-    ("logo-512.png", ASSETS / "logo.png", 512),  # JSON-LD Organization (Google: almeno 112 px)
+    # hero, dal 2026-12-14: ritagliato sul disegno (la sorgente è un quadrato
+    # con molto vuoto attorno), mostrato fino a 320 px di larghezza sulla main
+    ("logo-tagline-640.png", ASSETS / "logo_tagline.png", 640, True),
+    ("logo-tagline-400.png", ASSETS / "logo_tagline.png", 400, False),  # vecchio hero, non più usato dalle pagine
+    ("symbol-80.png", SOURCES / "goldenhour-symbol.png", 80, False),  # footer sotto-landing: 26 px
+    ("logo-96.png", ASSETS / "logo.png", 96, False),  # footer main: 36 px
+    ("logo-512.png", ASSETS / "logo.png", 512, False),  # JSON-LD Organization (Google: almeno 112 px)
 ]
 
 
 def main() -> None:
-    for nome, sorgente, larghezza in LOGHI:
+    for nome, sorgente, larghezza, ritaglia in LOGHI:
         with Image.open(sorgente) as im:
             im = im.convert("RGBA")  # canale alfa conservato
+            if ritaglia:
+                im = im.crop(im.getchannel("A").getbbox())
             altezza = round(im.height * larghezza / im.width)
             piccolo = im.resize((larghezza, altezza), Image.LANCZOS)
             dest = ASSETS / nome
