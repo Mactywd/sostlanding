@@ -25,7 +25,7 @@ _Ultimo aggiornamento: 2026-12-14 (fase giorno: correzioni dalla revisione di Ma
 ## In corso
 
 ## Fatti (recenti)
-- [fatto] 2026-12-14 · Correzioni dalla revisione di Mattia, fatte in fase giorno su master (staging da aggiornare, deploy da fare: cambia `nginx.conf`):
+- [fatto] 2026-12-14 · Correzioni dalla revisione di Mattia, fatte in fase giorno su master, pushate e sullo staging (deploy da fare: cambia `nginx.conf`):
   - logo dell'hero più grande su tutte le pagine (`logo-tagline-640.png`, ritagliato sul disegno);
   - Didattica AI diventa **OnOff** a `/onoff/` (cartella, `config.js`, footer, 404, sitemap, immagine OG, `nginx.conf`, `stamp-assets.sh`), con la pagina riscritta attorno al tutor e il pulsante «Apri OnOff» verso l'app; sulla main lo screenshot è diventato uno specchietto HTML della chat;
   - Aurora: testo della scheda sulla main, titoletto «Nel video · Generazione delle sostituzioni», classi prime e generatore semplificati, «Logica su misura» generica per i tre moduli;
