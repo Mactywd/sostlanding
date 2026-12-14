@@ -40,7 +40,6 @@
   --green-deep:   #283723;  /* verde notte */
   --green-light:  #EBF3E6;
   --hill:         #54923A;  /* verde collina */
-  --phone:        #22291F;
   --primary:       var(--green);
   --primary-hover: var(--green-deep);
   --shadow:    0 8px 30px -10px rgba(40,55,35,.20), 0 2px 6px rgba(34,41,31,.05);
@@ -62,7 +61,6 @@
   --green-deep:   #2F5F2E;
   --green-light:  #2E3C2A;
   --hill:         #54923A;
-  --phone:        #121A10;
   --primary:       var(--gold-soft);
   --primary-hover: var(--gold);
   --shadow:    0 8px 30px -10px rgba(0,0,0,.5), 0 2px 6px rgba(0,0,0,.4);
@@ -75,8 +73,8 @@
 
 /* ---------- Hero ----------
    Su telefono una colonna, nell'ordine del markup: titolo, testo, video,
-   bottoni. Da 900 px due colonne: il testo a sinistra, il video nella
-   cornice del telefono a destra, alto quanto tutto il blocco di testo. */
+   bottoni. Da 900 px due colonne: il testo a sinistra, il video quadrato a
+   destra, centrato in verticale sul blocco di testo. */
 .hero h1 { max-width: 16ch; text-wrap: balance; }
 .hero .lead {
   max-width: 58ch;
@@ -108,30 +106,28 @@
 .hero-video {
   margin: 8px 0 0;
   width: 100%;
-  max-width: 420px;
+  max-width: 520px;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 14px;
 }
-/* La cornice del telefono: le proporzioni sono quelle del video (478x850),
-   piu' il bordo. */
-.phone {
+/* La cornice del video, quadrato (900x900). Fino al 2026-12-14 il video
+   era verticale, dentro la cornice di un telefono. */
+.frame {
   width: 100%;
-  padding: 9px;
-  background: var(--phone);
-  border-radius: 46px;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  border: 1px solid var(--border);
   box-shadow: var(--shadow-lg);
 }
-[data-theme="dark"] .phone { box-shadow: var(--shadow-lg), 0 0 0 1px var(--border); }
-.phone video {
+.frame video {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 478 / 850;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
-  border-radius: 37px;
-  background: #283723; /* verde notte, il colore del primo fotogramma */
+  background: #F8F4E1; /* crema, il colore del primo fotogramma */
 }
 .audio-toggle { background: var(--card); }
 .audio-toggle svg { flex-shrink: 0; }
@@ -140,11 +136,11 @@
 @media (min-width: 900px) {
   .hero { padding-top: 64px; }
   .hero-grid {
-    grid-template-columns: minmax(0, 1fr) 320px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
     /* Le due righe 1fr, sopra e sotto il testo, prendono l'altezza in piu'
        del video: cosi' il testo resta compatto e centrato in verticale. */
     grid-template-rows: 1fr auto auto auto auto auto 1fr;
-    column-gap: 72px;
+    column-gap: 56px;
     row-gap: 24px;
     text-align: left;
     justify-items: start;
@@ -158,6 +154,7 @@
   .hero-grid > .hero-video {
     grid-column: 2;
     grid-row: 1 / -1;
+    align-self: center;
     margin: 0;
   }
   .hero-cta, .hero-meta { justify-content: flex-start; }

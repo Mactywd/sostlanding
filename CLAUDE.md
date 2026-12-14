@@ -48,8 +48,8 @@ html/
     privacy/index.html    # Privacy del prodotto (diversa da /privacy/, che copre il sito)
     termini/index.html    # Condizioni d'uso del prodotto
     assets/
-      luce-demo.mp4         # Video dell'annuncio (H.264 + AAC, faststart, ~3 MB)
-      luce-demo-poster.jpg  # Primo fotogramma, mostrato prima che il video parta
+      luce-portfolio-v3.mp4         # Video di presentazione di Simone (Luce_video_portfolio_v3, quadrato 900 px, H.264 + AAC, faststart, ~2,6 MB); prima c'era il video verticale dell'annuncio, luce-demo.mp4
+      luce-portfolio-v3-poster.jpg  # Un fotogramma (a 12 s), mostrato prima che il video parta
   luce-landing/
     index.html            # Landing degli annunci (di Simone): CSS e JS inline, Archivo + Instrument Serif da /assets/fonts.css
   cezanne/                # Assistente clienti: index.html, styles.css
@@ -87,7 +87,7 @@ One `nginx:alpine` container mounts `./html` as webroot. Traefik (external, pre-
 
 I redirect legacy sono `location ~ ^/sostituzioni/(.*)$` e `location ~ ^/gos/(.*)$` e **devono restare prima** dei `location` regex per `css|js` e per i media: nginx sceglie il primo regex che matcha in ordine di definizione, quindi spostandoli più in basso i vecchi URL degli asset finirebbero in 404 invece che sul redirect.
 
-Il video di Luce (`html/luce/assets/luce-demo.mp4`) passa dal `location` dei media, non da `/luce/`: è servito con cache di un anno (`immutable`) e con le richieste `Range` (206). **Se si sostituisce il video, si cambia anche il nome del file** (e il `src` nella pagina), altrimenti Cloudflare e i browser continuano a servire quello vecchio.
+Il video di Luce (`html/luce/assets/luce-portfolio-v3.mp4`) passa dal `location` dei media, non da `/luce/`: è servito con cache di un anno (`immutable`) e con le richieste `Range` (206). **Se si sostituisce il video, si cambia anche il nome del file** (e il `src` nella pagina), altrimenti Cloudflare e i browser continuano a servire quello vecchio.
 
 ## Design system
 
@@ -103,7 +103,7 @@ Il video di Luce (`html/luce/assets/luce-demo.mp4`) passa dal `location` dei med
 - Palette: green-based, dark/light theme toggle via `data-theme` attribute
 - Caricano `../shared.css` + il proprio `styles.css`
 - Struttura comune: hero → cosa fa → come funziona → sezione specifica del prodotto → contatti
-- **Luce** ridefinisce i token di `shared.css` in testa a `html/luce/styles.css` con i colori del video dell'annuncio (crema, verde pallido, verde bosco, oro, verde notte per il tema scuro): l'elenco con i valori campionati sta nel commento in cima al file e vale anche per la web app. L'hero ha due colonne da 900 px in su (testo a sinistra, video nella cornice del telefono a destra); su telefono il video sta sotto il testo dell'hero.
+- **Luce** ridefinisce i token di `shared.css` in testa a `html/luce/styles.css` con i colori del video dell'annuncio (crema, verde pallido, verde bosco, oro, verde notte per il tema scuro): l'elenco con i valori campionati sta nel commento in cima al file e vale anche per la web app. L'hero ha due colonne da 900 px in su (testo a sinistra, video quadrato a destra); su telefono il video sta sotto il testo dell'hero. I video dell'annuncio (`Luce_video_lancio_v14`, `Luce_annuncio…`) sono quelli del pilota: su `/luce/` va il video di presentazione
 
 ## Key content alignment
 
